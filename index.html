@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Wishlist de Navidad 🎄✨</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card-bg: #ffffff;
+      --item-bg: #f6f3ee;
+      --text: #2c2c2c;
+      --accent: #8b2635;
+      --accent-hover: #6d1d29;
+      --border: #eae4dc;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.4;
+    }
+
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin: 20px auto 40px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    /* Bloque principal del Pack */
+    .gift-bundle {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 35px;
+      align-items: start;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+      
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gift-bundle.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* IZQUIERDA: Imagen completa de la cesta montada */
+    .bundle-preview {
+      text-align: center;
+      background: radial-gradient(circle, #ffffff 20%, #f2ece4 100%);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px dashed #d8cfc4;
+      position: sticky;
+      top: 20px;
+    }
+
+    .bundle-preview img {
+      max-width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.12));
+      transition: transform 0.3s ease;
+    }
+
+    .bundle-preview img:hover {
+      transform: scale(1.04);
+    }
+
+    .bundle-note {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 15px;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    /* DERECHA: Cuadrícula de PNGs individuales */
+    .bundle-right h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+    }
+
+    /* Tarjeta de cada producto individual */
+    .product-card {
+      position: relative;
+      background: var(--item-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .gift-bundle.visible .product-card {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Retraso escalonado para las 7 tarjetas */
+    .product-card:nth-child(1) { transition-delay: 0.1s; }
+    .product-card:nth-child(2) { transition-delay: 0.2s; }
+    .product-card:nth-child(3) { transition-delay: 0.3s; }
+    .product-card:nth-child(4) { transition-delay: 0.4s; }
+    .product-card:nth-child(5) { transition-delay: 0.5s; }
+    .product-card:nth-child(6) { transition-delay: 0.6s; }
+    .product-card:nth-child(7) { transition-delay: 0.7s; }
+
+    .product-card:hover {
+      transform: translateY(-6px) !important;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(139, 38, 53, 0.1);
+    }
+
+    /* Etiqueta de cantidad (ej. x4 mascarillas) */
+    .qty-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .product-img-wrap {
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.1));
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .product-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .product-store {
+      font-size: 0.78rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .buy-pill {
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .product-card:hover .buy-pill {
+      background-color: var(--accent-hover);
+    }
+
+    @media (max-width: 850px) {
+      .gift-bundle {
+        grid-template-columns: 1fr;
+      }
+      .bundle-preview {
+        position: static;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎄 Mi Wishlist de Navidad ✨</h1>
+    <p>A la izquierda tenéis la idea de cómo quedaría el regalo montado y a la derecha cada producto por separado. ¡Clicad encima de cada uno para ir directos a comprarlo!</p>
+  </header>
+
+  <main class="container">
+
+    <!-- PACK 1: CESTA SKINCARE -->
+    <section class="gift-bundle">
+      
+      <!-- Izquierda: El PNG completo de la cesta montada -->
+      <div class="bundle-preview">
+        <img src="cesta.png" alt="Cesta de regalo Skincare">
+        <div class="bundle-note">🎀 <strong>Presentación:</strong> Meter todos los productos dentro de la cesta de Zara Home con un lazo</div>
+      </div>
+
+      <!-- Derecha: Los 7 PNG individuales clicables -->
+      <div class="bundle-right">
+        <h2>✨ Cesta Skincare & Glow</h2>
+        
+        <div class="products-grid">
+          
+          <!-- 1. Cesta Zara Home -->
+          <a href="LINK_ZARA_HOME" target="_blank" class="product-card">
+            <div class="product-img-wrap">
+              <img src="cesta-zara.png" alt="Cesta pequeña fibra ondas Zara Home">
+            </div>
+            <div>
+              <div class="product-title">Cesta pequeña fibra ondas</div>
+              <div class="product-store">Zara Home (Para decorar)</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+          <!-- 2. Medicube Booster Pro -->
+          <a href="LINK_MEDICUBE_BOOSTER" target="_blank" class="product-card">
+            <div class="product-img-wrap">
+              <img src="medicube-booster.png" alt="Medicube AGE-R Booster Pro">
+            </div>
+            <div>
+              <div class="product-title">AGE-R Booster Pro</div>
+              <div class="product-store">Medicube</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+          <!-- 3. Collagen Night Wrapping Mask -->
+          <a href="LINK_WRAPPING_MASK" target="_blank" class="product-card">
+            <div class="product-img-wrap">
+              <img src="wrapping-mask.png" alt="Medicube Collagen Night Wrapping Mask">
+            </div>
+            <div>
+              <div class="product-title">Collagen Night Wrapping Mask</div>
+              <div class="product-store">Medicube</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+          <!-- 4. Biodance Collagen Real Deep Mask (x4) -->
+          <a href="LINK_BIODANCE" target="_blank" class="product-card">
+            <span class="qty-badge">x4 uds</span>
+            <div class="product-img-wrap">
+              <img src="biodance-mask.png" alt="Biodance Bio-Collagen Real Deep Mask">
+            </div>
+            <div>
+              <div class="product-title">Bio-Collagen Real Deep Mask</div>
+              <div class="product-store">Biodance (4 mascarillas)</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+          <!-- 5. Celimax Retinol Shot Tightening Booster -->
+          <a href="LINK_CELIMAX_RETINOL" target="_blank" class="product-card">
+            <div class="product-img-wrap">
+              <img src="celimax-retinol.png" alt="Celimax The Vita-A Retinol Shot Tightening Booster">
+            </div>
+            <div>
+              <div class="product-title">Retinol Shot Tightening Booster</div>
+              <div class="product-store">Celimax</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+          <!-- 6. Shark CryoGlow LED Mask -->
+          <a href="LINK_SHARK_CRYOGLOW" target="_blank" class="product-card">
+            <div class="product-img-wrap">
+              <img src="shark-mask.png" alt="Shark CryoGlow LED Mask">
+            </div>
+            <div>
+              <div class="product-title">Shark CryoGlow LED Mask</div>
+              <div class="product-store">Shark Beauty</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+          <!-- 7. Medicube PDRN Stick -->
+          <a href="LINK_MEDICUBE_PDRN" target="_blank" class="product-card">
+            <div class="product-img-wrap">
+              <img src="medicube-pdrn.png" alt="Medicube PDRN Stick">
+            </div>
+            <div>
+              <div class="product-title">PDRN Booster / Peptide Stick</div>
+              <div class="product-store">Medicube</div>
+              <span class="buy-pill">Comprar →</span>
+            </div>
+          </a>
+
+        </div>
