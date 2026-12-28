@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Wishlist de Navidad 🎄✨</title>
+  <title>Mi Wishlist de Navidad</title>
   <style>
     :root {
       --bg: #faf8f5;
@@ -44,7 +44,6 @@
       gap: 50px;
     }
 
-    /* Bloque principal del Pack */
     .gift-bundle {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -55,7 +54,6 @@
       gap: 35px;
       align-items: start;
       box-shadow: 0 12px 35px rgba(0,0,0,0.04);
-      
       opacity: 0;
       transform: translateY(30px) scale(0.98);
       transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -66,7 +64,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* IZQUIERDA: Imagen completa de la cesta montada */
     .bundle-preview {
       text-align: center;
       background: radial-gradient(circle, #ffffff 20%, #f2ece4 100%);
@@ -100,7 +97,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
 
-    /* DERECHA: Cuadrícula de PNGs individuales */
     .bundle-right h2 {
       margin-top: 0;
       margin-bottom: 20px;
@@ -114,7 +110,6 @@
       gap: 16px;
     }
 
-    /* Tarjeta de cada producto individual */
     .product-card {
       position: relative;
       background: var(--item-bg);
@@ -128,7 +123,6 @@
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.25s ease;
-      
       opacity: 0;
       transform: scale(0.9);
     }
@@ -138,7 +132,6 @@
       transform: scale(1);
     }
 
-    /* Retraso escalonado para las 7 tarjetas */
     .product-card:nth-child(1) { transition-delay: 0.1s; }
     .product-card:nth-child(2) { transition-delay: 0.2s; }
     .product-card:nth-child(3) { transition-delay: 0.3s; }
@@ -154,7 +147,6 @@
       box-shadow: 0 10px 20px rgba(139, 38, 53, 0.1);
     }
 
-    /* Etiqueta de cantidad (ej. x4 mascarillas) */
     .qty-badge {
       position: absolute;
       top: 10px;
@@ -231,40 +223,35 @@
 <body>
 
   <header>
-    <h1>🎄 Mi Wishlist de Navidad ✨</h1>
-    <p>A la izquierda tenéis la idea de cómo quedaría el regalo montado y a la derecha cada producto por separado. ¡Clicad encima de cada uno para ir directos a comprarlo!</p>
+    <h1>Mi Wishlist de Navidad</h1>
+    <p>A la izquierda teneis la idea de como quedaria el regalo montado y a la derecha cada producto por separado. Clicad encima de cada uno para ir directos a comprarlo.</p>
   </header>
 
   <main class="container">
 
-    <!-- PACK 1: CESTA SKINCARE -->
     <section class="gift-bundle">
       
-      <!-- Izquierda: El PNG completo de la cesta montada -->
       <div class="bundle-preview">
         <img src="cesta.png" alt="Cesta de regalo Skincare">
-        <div class="bundle-note">🎀 <strong>Presentación:</strong> Meter todos los productos dentro de la cesta de Zara Home con un lazo</div>
+        <div class="bundle-note"><strong>Presentacion:</strong> Meter todos los productos dentro de la cesta de Zara Home con un lazo</div>
       </div>
 
-      <!-- Derecha: Los 7 PNG individuales clicables -->
       <div class="bundle-right">
-        <h2>✨ Cesta Skincare & Glow</h2>
+        <h2>Cesta Skincare &amp; Glow</h2>
         
         <div class="products-grid">
           
-          <!-- 1. Cesta Zara Home -->
           <a href="LINK_ZARA_HOME" target="_blank" class="product-card">
             <div class="product-img-wrap">
-              <img src="cesta-zara.png" alt="Cesta pequeña fibra ondas Zara Home">
+              <img src="cesta-zara.png" alt="Cesta pequena fibra ondas Zara Home">
             </div>
             <div>
-              <div class="product-title">Cesta pequeña fibra ondas</div>
+              <div class="product-title">Cesta pequena fibra ondas</div>
               <div class="product-store">Zara Home (Para decorar)</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
-          <!-- 2. Medicube Booster Pro -->
           <a href="LINK_MEDICUBE_BOOSTER" target="_blank" class="product-card">
             <div class="product-img-wrap">
               <img src="medicube-booster.png" alt="Medicube AGE-R Booster Pro">
@@ -272,11 +259,10 @@
             <div>
               <div class="product-title">AGE-R Booster Pro</div>
               <div class="product-store">Medicube</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
-          <!-- 3. Collagen Night Wrapping Mask -->
           <a href="LINK_WRAPPING_MASK" target="_blank" class="product-card">
             <div class="product-img-wrap">
               <img src="wrapping-mask.png" alt="Medicube Collagen Night Wrapping Mask">
@@ -284,11 +270,10 @@
             <div>
               <div class="product-title">Collagen Night Wrapping Mask</div>
               <div class="product-store">Medicube</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
-          <!-- 4. Biodance Collagen Real Deep Mask (x4) -->
           <a href="LINK_BIODANCE" target="_blank" class="product-card">
             <span class="qty-badge">x4 uds</span>
             <div class="product-img-wrap">
@@ -297,11 +282,10 @@
             <div>
               <div class="product-title">Bio-Collagen Real Deep Mask</div>
               <div class="product-store">Biodance (4 mascarillas)</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
-          <!-- 5. Celimax Retinol Shot Tightening Booster -->
           <a href="LINK_CELIMAX_RETINOL" target="_blank" class="product-card">
             <div class="product-img-wrap">
               <img src="celimax-retinol.png" alt="Celimax The Vita-A Retinol Shot Tightening Booster">
@@ -309,11 +293,10 @@
             <div>
               <div class="product-title">Retinol Shot Tightening Booster</div>
               <div class="product-store">Celimax</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
-          <!-- 6. Shark CryoGlow LED Mask -->
           <a href="LINK_SHARK_CRYOGLOW" target="_blank" class="product-card">
             <div class="product-img-wrap">
               <img src="shark-mask.png" alt="Shark CryoGlow LED Mask">
@@ -321,11 +304,10 @@
             <div>
               <div class="product-title">Shark CryoGlow LED Mask</div>
               <div class="product-store">Shark Beauty</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
-          <!-- 7. Medicube PDRN Stick -->
           <a href="LINK_MEDICUBE_PDRN" target="_blank" class="product-card">
             <div class="product-img-wrap">
               <img src="medicube-pdrn.png" alt="Medicube PDRN Stick">
@@ -333,8 +315,29 @@
             <div>
               <div class="product-title">PDRN Booster / Peptide Stick</div>
               <div class="product-store">Medicube</div>
-              <span class="buy-pill">Comprar →</span>
+              <span class="buy-pill">Comprar &rarr;</span>
             </div>
           </a>
 
         </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.gift-bundle').forEach(bundle => {
+      observer.observe(bundle);
+    });
+  </script>
+
+</body>
+</html>
