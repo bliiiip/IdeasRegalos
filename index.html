@@ -317,7 +317,8 @@
 
     .room-bundle {
       position: relative;
-      overflow: hidden;
+      /* No usar overflow:hidden: impediría que la imagen sticky acompañe el scroll. */
+      overflow: visible;
       background: var(--card-bg);
       isolation: isolate;
     }
@@ -325,6 +326,8 @@
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: 26px;
+      clip-path: inset(0 round 26px);
       background: url("habitacion.jpeg") center / cover no-repeat;
       opacity: 0.075;
       filter: blur(1px);
@@ -333,6 +336,10 @@
     }
     .room-preview {
       background: rgba(255,253,249,0.82);
+      /* Mismo comportamiento sticky que la vista previa de skincare. */
+      position: sticky;
+      top: 20px;
+      align-self: start;
     }
     .room-preview img {
       max-height: 620px;
