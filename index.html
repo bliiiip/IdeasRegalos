@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>🎄 Mi Wishlist de Navidad 🎄</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-top: #376f54;
+      --bg-bottom: #274a37;
+      --card-bg: #fffdf9;
+      --item-bg: #f8f3eb;
+      --text: #2a2421;
+      --accent: #a6262c;
+      --accent-hover: #821b20;
+      --gold: #cfa048;
+      --gold-light: #fff3d6;
+      --border: #e6dac8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #4b7c60 0%, var(--bg-top) 50%, var(--bg-bottom) 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 20px 20px 60px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -25px;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-25px) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(22px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-14px) rotate(360deg); }
+    }
+
+    .music-control {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #a6262c 0%, #821b20 100%);
+      color: #fffdf9;
+      border: 2px solid var(--gold);
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), 0 0 15px rgba(207, 160, 72, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .music-control:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .music-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--gold-light);
+    }
+
+    .music-control.playing .music-dot {
+      background-color: #7ae582;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(122, 229, 130, 0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(122, 229, 130, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(122, 229, 130, 0); }
+    }
+
+    .yt-hidden {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      margin: 25px auto 45px;
+      color: #fffdf9;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 253, 249, 0.18);
+      border: 1px solid rgba(255, 243, 214, 0.65);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.7rem;
+      color: #fffdf9;
+      margin: 0 0 12px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    header p {
+      max-width: 900px;
+      color: #f4efe6;
+      font-size: 1.02rem;
+      margin: 0 auto;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+    }
+
+    .gift-bundle {
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 35px;
+      align-items: start;
+      box-shadow: 0 18px 45px rgba(23, 46, 37, 0.25);
+      animation: popIn 0.7s ease-out forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(20px) scale(0.98); }
+      to { transform: translateY(0) scale(1); }
+    }
+
+    .bundle-preview {
+      text-align: center;
+      background: radial-gradient(circle, #ffffff 25%, #f3eadc 100%);
+      border-radius: 20px;
+      padding: 18px 14px;
+      border: 1.5px dashed var(--gold);
+      position: sticky;
+      top: 20px;
+    }
+
+    .bundle-preview img {
+      width: 100%;
+      max-width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(42, 36, 33, 0.16));
+      transition: transform 0.35s ease;
+    }
+
+    .bundle-preview img:hover {
+      transform: scale(1.04);
+    }
+
+    .bundle-note {
+      font-size: 0.9rem;
+      color: #4a3f38;
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 11px 15px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .bundle-right h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-size: 1.75rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .bundle-subtitle { margin: -10px 0 20px; color: #6b5e55; font-size: .95rem; font-style: italic; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      position: relative;
+      background: var(--item-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      background: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 12px 24px rgba(166, 38, 44, 0.12);
+    }
+
+    .qty-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #a6262c, #821b20);
+      color: #fffdf9;
+      border: 1px solid var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-img-wrap {
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .product-store {
+      font-size: 0.78rem;
+      color: #6b5e55;
+      margin-bottom: 12px;
+    }
+
+    .buy-pill {
+      background: linear-gradient(135deg, #a6262c 0%, #821b20 100%);
+      color: #fffdf9;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+
+    .product-card:hover .buy-pill {
+      opacity: 0.92;
+    }
+
+
+    .room-bundle {
+      position: relative;
+      /* No usar overflow:hidden: impediría que la imagen sticky acompañe el scroll. */
+      overflow: visible;
+      background: var(--card-bg);
+      isolation: isolate;
+    }
+    .room-bundle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      clip-path: inset(0 round 26px);
+      background: url("habitacion.jpeg") center / cover no-repeat;
+      opacity: 0.075;
+      filter: blur(1px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .room-preview {
+      background: rgba(255,253,249,0.82);
+      /* Mismo comportamiento sticky que la vista previa de skincare. */
+      position: sticky;
+      top: 20px;
+      align-self: start;
+    }
+    .room-preview img {
+      max-height: 620px;
+      width: 100%;
+      object-fit: contain;
+    }
+    .room-intro {
+      color: #6b5e55;
+      margin: -8px 0 20px;
+      font-size: 0.92rem;
+    }
+    .room-products .product-img-wrap {
+      height: 125px;
+    }
+
+    /* Categorías nuevas en formato de fichas grandes, sin imagen lateral. */
+    .standalone-category {
+      display: block;
+      margin-top: 34px;
+    }
+    .standalone-category .category-heading {
+      text-align: center;
+      margin: 0 auto 26px;
+      max-width: 760px;
+    }
+    .standalone-category .category-heading h2 {
+      border-bottom: 0;
+      padding-bottom: 0;
+      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+    }
+    .standalone-category .category-heading p {
+      color: #6b5e55;
+      margin: 0;
+    }
+    .standalone-products {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .standalone-products .product-card {
+      min-height: 340px;
+      padding: 20px;
+    }
+    .standalone-products .product-img-wrap {
+      height: 205px;
+      margin-bottom: 16px;
+    }
+    .standalone-products .product-title {
+      font-size: 1.02rem;
+    }
+    .standalone-products .product-store {
+      font-size: .84rem;
+    }
+    .standalone-products .outfit-image-wrap {
+      position: relative;
+      height: 205px;
+      padding: 4px 25px;
+      box-sizing: border-box;
+    }
+    .standalone-products .outfit-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .outfit-nav {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: rgba(255,253,249,.96);
+      color: var(--accent);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .outfit-nav.prev { left: -3px; }
+    .outfit-nav.next { right: -3px; }
+    .outfit-option-label {
+      font-size: .72rem;
+      color: #78695d;
+      margin: -8px 0 10px;
+    }
+    @media (max-width: 600px) {
+      .standalone-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .standalone-products .product-card { min-height: 290px; padding: 12px; }
+      .standalone-products .product-img-wrap,
+      .standalone-products .outfit-image-wrap { height: 165px; }
+    }
+
+    .carpet-image-wrap {
+      position: relative;
+      height: 170px;
+      padding: 4px 18px;
+      box-sizing: border-box;
+    }
+    .carpet-image-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .carpet-nav {
+      position: absolute; z-index: 3; top: 50%; transform: translateY(-50%);
+      width: 29px; height: 29px; border: 1px solid var(--gold); border-radius: 50%;
+      background: rgba(255,253,249,.95); color: var(--accent); font-size: 1.35rem;
+      line-height: 1; cursor: pointer; display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    }
+    .carpet-nav.prev { left: -7px; }
+    .carpet-nav.next { right: -7px; }
+    .carpet-option-label { font-size: .7rem; color:#78695d; margin: -7px 0 8px; }
+
+    /* Wishlist personal / cesta */
+    .wishlist-fab {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 120;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #a6262c, #821b20);
+      color: #fffdf9;
+      font: 700 0.9rem 'Plus Jakarta Sans', sans-serif;
+      box-shadow: 0 10px 28px rgba(0,0,0,.24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wishlist-fab:hover { transform: translateY(-2px); }
+    .wishlist-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; padding: 0 6px;
+      background: var(--gold-light); color: var(--accent);
+      border-radius: 50px; font-size: .75rem;
+    }
+    .wishlist-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(25, 30, 25, .48);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .wishlist-overlay.open { display: flex; }
+    .wishlist-panel {
+      width: min(760px, 100%); max-height: 88vh; overflow: auto;
+      background: #fffdf9; color: var(--text);
+      border: 2px solid var(--gold); border-radius: 24px;
+      padding: 26px; box-shadow: 0 22px 65px rgba(0,0,0,.3);
+    }
+    .wishlist-panel-head {
+      display:flex; align-items:flex-start; justify-content:space-between; gap:15px;
+      border-bottom: 1px solid var(--border); padding-bottom:14px; margin-bottom:18px;
+    }
+    .wishlist-panel h2 {
+      font: 700 1.7rem 'Playfair Display', Georgia, serif;
+      color: var(--accent); margin:0 0 5px;
+    }
+    .wishlist-panel p { margin:0; color:#6b5e55; font-size:.9rem; }
+    .wishlist-close {
+      border:1px solid var(--border); background:#f8f3eb; border-radius:50%;
+      width:38px; height:38px; cursor:pointer; font-size:1.2rem; color:var(--text);
+    }
+    .wishlist-items { display:grid; gap:10px; }
+    .wishlist-row {
+      display:grid; grid-template-columns:70px 1fr auto; align-items:center; gap:14px;
+      border:1px solid var(--border); background:#f8f3eb; border-radius:14px; padding:10px;
+    }
+    .wishlist-row img { width:70px; height:65px; object-fit:contain; }
+    .wishlist-row strong { display:block; font-size:.9rem; }
+    .wishlist-row a { color:var(--accent); font-size:.78rem; text-decoration:none; }
+    .wishlist-remove {
+      border:1px solid #e6c9c6; color:var(--accent); background:#fff;
+      border-radius:20px; padding:7px 10px; cursor:pointer; font-size:.75rem;
+    }
+    .wishlist-empty {
+      text-align:center; padding:28px 12px; color:#77695e;
+      background:#f8f3eb; border-radius:14px;
+    }
+    .wishlist-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .wishlist-action {
+      border:1px solid var(--gold); border-radius:22px; padding:11px 16px;
+      font:600 .85rem 'Plus Jakarta Sans',sans-serif; cursor:pointer;
+      background:linear-gradient(135deg,#a6262c,#821b20); color:#fffdf9;
+    }
+    .wishlist-action.secondary { background:#fff; color:var(--accent); }
+    .wishlist-hint { font-size:.75rem!important; margin-top:12px!important; }
+    .add-wishlist {
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      margin-top:9px; border:1px solid var(--gold); border-radius:20px;
+      background:#fffaf0; color:var(--accent); padding:7px 12px;
+      font:600 .75rem 'Plus Jakarta Sans',sans-serif; cursor:pointer;
+    }
+    .add-wishlist.added { background:#e9f2e7; color:#426342; border-color:#b9d1b4; }
+    .wishlist-toast {
+      position:fixed; z-index:250; left:50%; bottom:88px; transform:translateX(-50%);
+      background:#fffdf9; color:var(--text); border:1px solid var(--gold);
+      border-radius:24px; padding:10px 16px; box-shadow:0 8px 25px rgba(0,0,0,.2);
+      font-size:.85rem; display:none;
+    }
+    .wishlist-toast.show { display:block; }
+    @media(max-width:600px) {
+      .wishlist-fab { left:12px; bottom:12px; padding:10px 14px; font-size:.8rem; }
+      .wishlist-panel { padding:18px; border-radius:18px; }
+      .wishlist-row { grid-template-columns:55px 1fr; }
+      .wishlist-row img { width:55px; height:55px; }
+      .wishlist-remove { grid-column:2; justify-self:start; }
+      .wishlist-actions { flex-direction:column; }
+      .wishlist-action { width:100%; }
+    }
+
+
+    @media (max-width: 850px) {
+      .room-preview img { max-height: 480px; }
+    }
+
+    @media (max-width: 850px) {
+      header h1 {
+        font-size: 2.1rem;
+      }
+      .gift-bundle {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      .bundle-preview {
+        position: static;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .music-control {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 0.84rem;
+      }
+    }
+
+    .standalone-category { margin-top: 0; }
+    .standalone-products .product-card { min-height: 350px; }
+    .standalone-products .product-img-wrap img { max-width:100%; max-height:100%; }
+    .standalone-products .product-card .buy-pill { text-decoration:none; }
+    .product-option-tag { color:#78695d; font-size:.72rem; margin:-8px 0 8px; }
+    .buy-pill.unavailable { background:#81776d; }
+    .special-dog { border:1.5px dashed var(--gold); background:#fffaf0; }
+    .dog-note { color:#78695d; font-size:.82rem; margin:8px 0 0; }
+    .room-bundle { display:grid; grid-template-columns: minmax(230px,.8fr) minmax(0,1.8fr); gap:28px; padding:28px; border:2px solid var(--gold); border-radius:26px; box-shadow:0 18px 45px rgba(23,46,37,.25); }
+    .room-bundle .bundle-preview { margin:0; position:sticky; top:20px; align-self:start; }
+    .room-bundle .bundle-right { min-width:0; }
+    .room-bundle .category-heading { margin-bottom:22px; }
+    .room-bundle .standalone-products { grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); }
+    .room-bundle .standalone-products .product-card { min-height:330px; }
+    .carpet-image-wrap { position:relative; height:205px; padding:4px 24px; }
+    .carpet-image-wrap img { width:100%; height:100%; object-fit:contain; }
+    .carpet-option-label { font-size:.72rem; color:#78695d; margin:-8px 0 9px; text-align:center; }
+    .product-card { gap:8px; }
+    .product-card .add-wishlist { align-self:center; }
+    @media(max-width:760px) { .room-bundle { display:block; padding:18px; } .room-preview { position:relative; top:auto; margin-bottom:22px!important; } .room-preview img { max-height:280px; } .room-bundle .standalone-products { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  
+/* Imágenes de ambientación laterales para todas las categorías */
+.category-layout {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 1.8fr);
+  gap: 30px;
+  align-items: start;
+  overflow: visible;
+}
+.category-layout .category-preview {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  min-width: 0;
+}
+.category-layout .category-preview img {
+  width: 100%;
+  max-height: 680px;
+  object-fit: contain;
+}
+.category-layout .bundle-right { min-width: 0; }
+.category-layout .category-heading { text-align: center; }
+.category-layout .category-heading h2 { text-align: center; }
+.category-layout .standalone-products {
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+}
+.category-layout .standalone-products .product-card { min-height: 340px; }
+.category-layout .category-preview {
+  background: radial-gradient(circle, #fff 25%, #f3eadc 100%);
+  border: 1.5px dashed var(--gold);
+}
+.variant-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.variant-image-wrap img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 850px) {
+  .category-layout { grid-template-columns: minmax(190px,.75fr) minmax(0,1.7fr); gap: 20px; }
+}
+@media (max-width: 760px) {
+  .category-layout { display: block !important; padding: 18px; }
+  .category-layout .category-preview { position: relative; top: auto; margin: 0 0 22px; }
+  .category-layout .category-preview img { max-height: 280px; }
+  .category-layout .standalone-products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .category-layout .standalone-products .product-card { min-height: 300px; padding: 12px; }
+}
+
+.category-subtitle { margin: 8px 0 22px; text-align: center; color: var(--muted, #777); line-height: 1.5; }
+
+    #introText { min-height: 7.5em; font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.7; max-width: 850px; margin-left: auto; margin-right: auto; }
+    #introText .intro-char { opacity: 0; transition: opacity .08s linear; }
+    #introText .intro-char.visible { opacity: 1; }
+    .reveal-wishlist-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin: 8px auto 0; padding: 13px 25px; border: 1px solid #c99b59;
+      border-radius: 999px; background: linear-gradient(135deg,#a6262c,#821b20);
+      color: #fffaf3; font: 600 .95rem Georgia,serif; letter-spacing: .03em;
+      cursor: pointer; box-shadow: 0 5px 16px rgba(100,35,28,.16);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .reveal-wishlist-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(100,35,28,.22); }
+    #wishlistContent { opacity: 0; transform: translateY(14px); transition: opacity .65s ease, transform .65s ease; }
+    #wishlistContent.revealed { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      #introText .intro-char, #wishlistContent { transition: none; }
+    }
+
+</style>
+</head>
+<body>
+<!-- Copos de nieve navideños -->
+<div class="snow-container" id="snowContainer"></div>
+<!-- Control de música -->
+<button class="music-control" id="musicBtn" onclick="toggleMusic()">
+<span class="music-dot"></span>
+<span id="musicLabel">Jazz Navideño</span>
+</button>
+<!-- Reproductor de YouTube -->
+<div class="yt-hidden">
+<div id="yt-player"></div>
+</div>
+<header>
+<div class="header-badge">Edición Especial Navidad</div>
+<h1>🎄 Mi Wishlist de Navidad 🎄</h1>
+<p id="introText">Esta wishlist reúne algunas ideas de regalo por si alguien quiere un poco de inspiración. Ni quiero todo lo que aparece ni me lo espero.<br/><br/>Cada producto incluye un enlace directo de compra y tenéis disponible una cesta interactiva para ir guardando vuestros favoritos.</p>
+<button aria-controls="wishlistContent" aria-expanded="false" class="reveal-wishlist-btn" id="revealWishlistBtn" type="button">✦ Descubrir la wishlist ✦</button>
+</header>
+<main class="container" hidden="" id="wishlistContent">
+<section class="gift-bundle"><div class="bundle-preview"><img alt="Imagen de la categoría Cesta Skincare" src="cesta.png"/></div><div class="bundle-right"><h2>Cesta Skincare</h2><p class="category-subtitle">Nuevos productos para probar</p><div class="products-grid"><article class="product-card"><div class="product-img-wrap"><img alt="AGE-R Booster Pro" src="medicube-booster.png"/></div><div><div class="product-title">AGE-R Booster Pro</div><div class="product-store">Note D’Espresso · Amazon</div><a class="buy-pill" href="https://www.amazon.es/medicube-VAPMEJP26098R-Booster-Pro-X2TM/dp/B0GS8BWDZ3/ref=sr_1_7?crid=18LXQ150XQ6HS&amp;dib=eyJ2IjoiMSJ9.PraS0Q8X8nufR94yC_xyfdZaWK0qAbuMp1YAQi53cO54z8U1f8sAElHvsD23fqDiyfVV9l2RS_YEdrFFV7Z2mj_ev-SeqognmapUCYdKlr8C9BCnE7194ko8E42wo4piewHPajgSx2J9XgKK4Qs7cegAqJNx0uexxpw8wc_8crVNCcGESFUy0cet326ex4UZ0zvElcu40AHC2C3UMbvEUOUERAtbwb8loWqnwD-lDoTon-1LJY1RsbH8kPLudRUXecO5GBEVAV_hGEYgSTvwb9SHGmDCA1At-oRIkOPRS0k.WmJn7rzPJQU8BjO1gQQ8il0vmZOCXXdl54nRe8A18jY&amp;dib_tag=se&amp;keywords=medicube%2Bbooster%2Bpro%2Bx2&amp;qid=1798661353&amp;sprefix=medicube%2Bb%2Caps%2C113&amp;sr=8-7&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="medicube-booster.png" data-gift-link="https://www.amazon.es/medicube-VAPMEJP26098R-Booster-Pro-X2TM/dp/B0GS8BWDZ3/ref=sr_1_7?crid=18LXQ150XQ6HS&amp;dib=eyJ2IjoiMSJ9.PraS0Q8X8nufR94yC_xyfdZaWK0qAbuMp1YAQi53cO54z8U1f8sAElHvsD23fqDiyfVV9l2RS_YEdrFFV7Z2mj_ev-SeqognmapUCYdKlr8C9BCnE7194ko8E42wo4piewHPajgSx2J9XgKK4Qs7cegAqJNx0uexxpw8wc_8crVNCcGESFUy0cet326ex4UZ0zvElcu40AHC2C3UMbvEUOUERAtbwb8loWqnwD-lDoTon-1LJY1RsbH8kPLudRUXecO5GBEVAV_hGEYgSTvwb9SHGmDCA1At-oRIkOPRS0k.WmJn7rzPJQU8BjO1gQQ8il0vmZOCXXdl54nRe8A18jY&amp;dib_tag=se&amp;keywords=medicube%2Bbooster%2Bpro%2Bx2&amp;qid=1798661353&amp;sprefix=medicube%2Bb%2Caps%2C113&amp;sr=8-7&amp;th=1" data-gift-title="AGE-R Booster Pro" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Collagen Night Wrapping Mask" src="wrapping-mask.png"/></div><div><div class="product-title">Collagen Night Wrapping Mask</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/medicube-Mascarilla-Facial-Noche-Col%C3%A1geno/dp/B0BRMYHMS5/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=348MW9U4YSKZ1&amp;dib=eyJ2IjoiMSJ9.GNjelhQGF0-kLMEiABFgsIBk7_d_YoRRSI7afPYujtcBjzmIDE7akUO1U5qX9vfek8LKN04NFb1qqsZek2nuIazyoREbtOXJhZPg_D3HI0aqcHmNyeurnoZBDb8GZWZuwjJONez_m5k_lc_HF_9zDqSiSI2YdFgadNd3b4HRdfD6QcK0zuZ9OQAZ9URMDvbJEu99cpVxbN5vjXE6JbftvNkSqpcpZg7V9PtKJsjsqt78Wa00tA-H8T_XatVBPa7SFo9FdEJNP-0aT3ulWewIWkkZiG37-KYl94G-Ndlt2_Y.k4Ybxsg7j3DDjoRuS4R_I_ygyGxHRRrAQAVX1hRkU6Y&amp;dib_tag=se&amp;keywords=wrapping%2Bmask%2Bmedicube&amp;qid=1798678439&amp;s=beauty&amp;sprefix=wrapping%2Bmask%2Bmedicube%2Cbeauty%2C99&amp;sr=1-6&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="wrapping-mask.png" data-gift-link="https://www.amazon.es/medicube-Mascarilla-Facial-Noche-Col%C3%A1geno/dp/B0BRMYHMS5/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=348MW9U4YSKZ1&amp;dib=eyJ2IjoiMSJ9.GNjelhQGF0-kLMEiABFgsIBk7_d_YoRRSI7afPYujtcBjzmIDE7akUO1U5qX9vfek8LKN04NFb1qqsZek2nuIazyoREbtOXJhZPg_D3HI0aqcHmNyeurnoZBDb8GZWZuwjJONez_m5k_lc_HF_9zDqSiSI2YdFgadNd3b4HRdfD6QcK0zuZ9OQAZ9URMDvbJEu99cpVxbN5vjXE6JbftvNkSqpcpZg7V9PtKJsjsqt78Wa00tA-H8T_XatVBPa7SFo9FdEJNP-0aT3ulWewIWkkZiG37-KYl94G-Ndlt2_Y.k4Ybxsg7j3DDjoRuS4R_I_ygyGxHRRrAQAVX1hRkU6Y&amp;dib_tag=se&amp;keywords=wrapping%2Bmask%2Bmedicube&amp;qid=1798678439&amp;s=beauty&amp;sprefix=wrapping%2Bmask%2Bmedicube%2Cbeauty%2C99&amp;sr=1-6&amp;th=1" data-gift-title="Collagen Night Wrapping Mask" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Bio-Collagen Real Deep Mask" src="biodance-mask.png"/></div><div><div class="product-title">Bio-Collagen Real Deep Mask</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/BIODANCE-Bio-Col%C3%A1geno-Hidrogel-Minimizaci%C3%B3n-Elasticidad/dp/B0B2RM68G2/ref=sr_1_1?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=GOHR8Z6JO1ET&amp;dib=eyJ2IjoiMSJ9.L3GzwWtajjVsLcFAEomaFKc6P27MxH-5AN0iMXgKCEH6KnCVnJzd87gUnIR15ABRf1IF_LbJWHYfrUisROCacPSRJi2GyOPfGmkSVikLQa1q6-FdbTZMYYce9RpvzuMsPiMOrfzma4GqZPawSk7J5hMFrfMbfy47uovNuD3oizTB3PztenRHyD6_sdyoFZvebwRPk401QETPUz-1Wmcby8zZuQLaiptCkCT3Jlc3MVpMf_k0LvVML5nPnZJAld1cjk8MlP72vaBU4EbvDILGQIwWDmHfxi-dhjwzSVVqqpY.6GRF7TwNJ60I-I9iGTinGv6c0gSJIpDYiH8j1aLoic0&amp;dib_tag=se&amp;keywords=biodance%2Bmask&amp;qid=1798655398&amp;sprefix=biodance%2Bmask%2Caps%2C123&amp;sr=8-1&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="biodance-mask.png" data-gift-link="https://www.amazon.es/BIODANCE-Bio-Col%C3%A1geno-Hidrogel-Minimizaci%C3%B3n-Elasticidad/dp/B0B2RM68G2/ref=sr_1_1?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=GOHR8Z6JO1ET&amp;dib=eyJ2IjoiMSJ9.L3GzwWtajjVsLcFAEomaFKc6P27MxH-5AN0iMXgKCEH6KnCVnJzd87gUnIR15ABRf1IF_LbJWHYfrUisROCacPSRJi2GyOPfGmkSVikLQa1q6-FdbTZMYYce9RpvzuMsPiMOrfzma4GqZPawSk7J5hMFrfMbfy47uovNuD3oizTB3PztenRHyD6_sdyoFZvebwRPk401QETPUz-1Wmcby8zZuQLaiptCkCT3Jlc3MVpMf_k0LvVML5nPnZJAld1cjk8MlP72vaBU4EbvDILGQIwWDmHfxi-dhjwzSVVqqpY.6GRF7TwNJ60I-I9iGTinGv6c0gSJIpDYiH8j1aLoic0&amp;dib_tag=se&amp;keywords=biodance%2Bmask&amp;qid=1798655398&amp;sprefix=biodance%2Bmask%2Caps%2C123&amp;sr=8-1&amp;th=1" data-gift-title="Bio-Collagen Real Deep Mask" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="The Vita-A Retinol Shot Tightening Booster" src="celimax-retinol.png"/></div><div><div class="product-title">The Vita-A Retinol Shot Tightening Booster</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/celimax-Tightening-Retinoide-Anti-Edad-Minimizador/dp/B0DK4Y2YP3" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="celimax-retinol.png" data-gift-link="https://www.amazon.es/celimax-Tightening-Retinoide-Anti-Edad-Minimizador/dp/B0DK4Y2YP3" data-gift-title="The Vita-A Retinol Shot Tightening Booster" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="CryoGlow LED Mask" src="shark-mask.png"/></div><div><div class="product-title">CryoGlow LED Mask</div><div class="product-store">Corte Inglés</div><a class="buy-pill" href="https://www.elcorteingles.es/electrodomesticos/A200929874-0622356324922-pr-mascara-led-shark-cryoglow-con-tecnologia-efecto-frio-para-el-contorno-de-ojos-lila-fw312eupl-lila/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="shark-mask.png" data-gift-link="https://www.elcorteingles.es/electrodomesticos/A200929874-0622356324922-pr-mascara-led-shark-cryoglow-con-tecnologia-efecto-frio-para-el-contorno-de-ojos-lila-fw312eupl-lila/" data-gift-title="CryoGlow LED Mask" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="PDRN Booster / Peptide Stick" src="medicube-pdrn.png"/></div><div><div class="product-title">PDRN Booster / Peptide Stick</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/medicube-yCol%C3%A1geno-Multiusos-Voluminizador-Reafirmante/dp/B0GHMZXX8Y/ref=pd_sbs_d_sccl_1_1/257-0836258-2208845?pd_rd_w=P98VO&amp;content-id=amzn1.sym.9fe158e3-5d23-4639-9d5f-75211109f38f&amp;pf_rd_p=9fe158e3-5d23-4639-9d5f-75211109f38f&amp;pf_rd_r=C2CCXMA18J1QNP9EN0BM&amp;pd_rd_wg=ew8BS&amp;pd_rd_r=1290aa5a-dc30-4949-bb86-bbe50bca24ab&amp;pd_rd_i=B0GHMZXX8Y&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="medicube-pdrn.png" data-gift-link="https://www.amazon.es/medicube-yCol%C3%A1geno-Multiusos-Voluminizador-Reafirmante/dp/B0GHMZXX8Y/ref=pd_sbs_d_sccl_1_1/257-0836258-2208845?pd_rd_w=P98VO&amp;content-id=amzn1.sym.9fe158e3-5d23-4639-9d5f-75211109f38f&amp;pf_rd_p=9fe158e3-5d23-4639-9d5f-75211109f38f&amp;pf_rd_r=C2CCXMA18J1QNP9EN0BM&amp;pd_rd_wg=ew8BS&amp;pd_rd_r=1290aa5a-dc30-4949-bb86-bbe50bca24ab&amp;pd_rd_i=B0GHMZXX8Y&amp;th=1" data-gift-title="PDRN Booster / Peptide Stick" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="345 Relief Cream" src="crema.png"/></div><div><div class="product-title">345 Relief Cream</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/Dr-Althea-hidratante-calmante-niacinamida-Cuidado/dp/B07PK2P2XB?th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="crema.png" data-gift-link="https://www.amazon.es/Dr-Althea-hidratante-calmante-niacinamida-Cuidado/dp/B07PK2P2XB?th=1" data-gift-title="345 Relief Cream" type="button">＋ Añadir a mi cesta</button></article></div></div></section><section class="gift-bundle standalone-category category-layout"><div class="bundle-preview category-preview"><img alt="Imagen de la categoría Cuidado personal" src="neceser.jpeg"/></div><div class="bundle-right"><div class="category-heading"><h2>Cuidado personal</h2><p class="category-subtitle">Pequeños descubrimientos para incorporar a mi rutina</p></div><div class="products-grid standalone-products"><article class="product-card"><div class="product-img-wrap"><img alt="Hawaiian Tropic Tropical Oasis Body Mist" src="bruma.png"/></div><div><div class="product-title">Bruma Tropical Oasis</div><div class="product-store">Hawaiian Tropic · Druni</div><a class="buy-pill" href="https://www.druni.es/body-mist-tropical-oasis-hawaiian-tropic-bruma-corporal" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="bruma.png" data-gift-link="https://www.druni.es/body-mist-tropical-oasis-hawaiian-tropic-bruma-corporal" data-gift-title="Bruma Tropical Oasis" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Hawaiian Tropic Beach Dreams Body Mist" src="bruma2.png"/></div><div><div class="product-title">Bruma Beach Dreams</div><div class="product-store">Hawaiian Tropic · Druni</div><a class="buy-pill" href="https://www.druni.es/body-mist-beach-dreams-hawaiian-tropic-bruma-corporal-brillo" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="bruma2.png" data-gift-link="https://www.druni.es/body-mist-beach-dreams-hawaiian-tropic-bruma-corporal-brillo" data-gift-title="Bruma Beach Dreams" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Memorable Aura Eau de Parfum · 80 ml" src="colonia.png"/></div><div><div class="product-title">Memorable Aura 80 ml</div><div class="product-store">Zara</div><a class="buy-pill" href="https://www.zara.com/es/es/memorable-aura-edp-80ml--2-72-fl--oz---p20110386.html" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="colonia.png" data-gift-link="https://www.zara.com/es/es/memorable-aura-edp-80ml--2-72-fl--oz---p20110386.html" data-gift-title="Memorable Aura 80 ml" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Shot Deserved Mango &amp; Yuzu" src="gel.png"/></div><div><div class="product-title">Gel de ducha mango y yuzu</div><div class="product-store">DESERVED · Druni</div><a class="buy-pill" href="https://www.druni.es/mango-yuzu-shot-deserved-gel-ducha-espuma" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="gel.png" data-gift-link="https://www.druni.es/mango-yuzu-shot-deserved-gel-ducha-espuma" data-gift-title="Gel de ducha mango y yuzu" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><div class="carpet-image-wrap"><button aria-label="Ver opción anterior" class="carpet-nav prev" onclick="changeVariant('hair-masks',-1,event)" type="button">‹</button><img alt="Mascarillas de color" data-links='["https://www.druni.es/color-fresh-mask-copper-glow-wella-professionals-mascarilla-coloracion-temporal-cobre", "https://www.amazon.es/Schwarzkopf-Professional-Chroma-Bonding-Color/dp/B0CC4RT615/ref=sr_1_7?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=Y1KG18IWXZ0E&amp;dib=eyJ2IjoiMSJ9.i8LVpkx4WC-B2q8Lw3F80-bFXwq1tblc4nPMosxLnPzwQDG90Qy-X8AsxlMMay65v8HGZI_PBRXuS5jCcUbb7cw2eKsTdshnrACeglPmWdgJwjq5dZDlqNsK2f6XIjMpHfGvWOc0Vn9juVp4X3efAznAmzHYLUiuY8SaHZ0-6AFR3qw-GZxMZ9Mvmk_2Z-H-7BxAkzmOE2U_r-uY4UPt4Ur0YprZiXBJo4F99m2Ra7oWps6St7nLz-B_h2Rh2dpQZ1rYlO3MncJLBozAGj8JgqWLMGzeW_335TtRxyjpqC0.QX4ubJ0EHPCROIG5dWVVhAzJQTnfaWDPAnzmmjYIVdc&amp;dib_tag=se&amp;keywords=mascarilla+cobre&amp;qid=1798661309&amp;sprefix=mascarilla+cobre%2Caps%2C113&amp;sr=8-7", "https://www.amazon.es/REVLON-PROFESSIONAL-Nutri-Filters-Copper/dp/B08JHVGCJL/ref=sr_1_10?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=Y1KG18IWXZ0E&amp;dib=eyJ2IjoiMSJ9.i8LVpkx4WC-B2q8Lw3F80-bFXwq1tblc4nPMosxLnPzwQDG90Qy-X8AsxlMMay65v8HGZI_PBRXuS5jCcUbb7cw2eKsTdshnrACeglPmWdgJwjq5dZDlqNsK2f6XIjMpHfGvWOc0Vn9juVp4X3efAznAmzHYLUiuY8SaHZ0-6AFR3qw-GZxMZ9Mvmk_2Z-H-7BxAkzmOE2U_r-uY4UPt4Ur0YprZiXBJo4F99m2Ra7oWps6St7nLz-B_h2Rh2dpQZ1rYlO3MncJLBozAGj8JgqWLMGzeW_335TtRxyjpqC0.QX4ubJ0EHPCROIG5dWVVhAzJQTnfaWDPAnzmmjYIVdc&amp;dib_tag=se&amp;keywords=mascarilla%2Bcobre&amp;qid=1798661309&amp;sprefix=mascarilla%2Bcobre%2Caps%2C113&amp;sr=8-10&amp;th=1"]' data-options="mascarilla.png|mascarilla2.png|mascarilla3.png" data-stores="Wella|Schwarzkopf|Revlon" id="hair-masks-image" src="mascarilla.png"/><button aria-label="Ver opción siguiente" class="carpet-nav next" onclick="changeVariant('hair-masks',1,event)" type="button">›</button></div></div><div class="carpet-option-label" id="hair-masks-label">Opción 1 de 3</div><div><div class="product-title">Mascarilla cobre</div><div class="product-store">Wella · Druni</div><a class="buy-pill" href="https://www.druni.es/color-fresh-mask-copper-glow-wella-professionals-mascarilla-coloracion-temporal-cobre" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="mascarilla.png" data-gift-link="https://www.druni.es/color-fresh-mask-copper-glow-wella-professionals-mascarilla-coloracion-temporal-cobre" data-gift-title="Mascarilla cobre" type="button">＋ Añadir a mi cesta</button></article>
+</div></div></section><section class="gift-bundle standalone-category category-layout"><div class="bundle-preview category-preview"><img alt="Imagen de la categoría Un capricho dulce" src="dulce.jpeg"/></div><div class="bundle-right"><div class="category-heading"><h2>Un capricho dulce</h2><p class="category-subtitle">Pequeños antojos para disfrutar</p></div><div class="products-grid standalone-products"><article class="product-card"><div class="product-img-wrap"><div class="carpet-image-wrap"><button aria-label="Ver opción anterior" class="carpet-nav prev" onclick="changeVariant('nocciolone',-1,event)" type="button">‹</button><img alt="Nocciolone" data-links='["https://www.amazon.es/Note-DEspresso-C%C3%A1psulas-Instant%C3%A1nea-Avellana/dp/B07WXLHVN5/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=2D5LH6GTTS4TQ&amp;dib=eyJ2IjoiMSJ9.GVUX1ETZCIFDJufFRlxhxwSTkGp-O78MLp-Vqn0XP2UGnZ2yAbID1OH29xytjMHV4mmaKQqSTfAQ14KQBUdXM85kE9FYMPwDC2rmXHVSAJE_wE1antRHi7vejY2LMS47BAVOABBGRUC6keoDAkvk7n5TtmM64l15xRZ4yURTTGSX5tAppv2EG6EK9qGAdYaHOKbLuhlGUfmwoAtXD4h91Lt-Z8QwLJqHqkWm_gmNpsUi_gu0k3fRoQYFY-U4oX9GmEapQg15RKsHT1gRAyIoaC8EgA6Xznx_dzs6_Et5D2E.XxmPIti_RoiMyOv-p5FXJhPCStZZBo6SxS9FjDxiRII&amp;dib_tag=se&amp;keywords=avellana+dolce+gusto&amp;qid=1798654236&amp;sprefix=avellana+dolce+gusto%2Caps%2C127&amp;sr=8-6", "https://www.amazon.es/Gimoka-Compatible-C%C3%A1psulas-AVELLANA-Paquetes/dp/B0916S1153/ref=sr_1_1?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;dib=eyJ2IjoiMSJ9.GVUX1ETZCIFDJufFRlxhxwSTkGp-O78MLp-Vqn0XP2UGnZ2yAbID1OH29xytjMHV4mmaKQqSTfAQ14KQBUdXM85kE9FYMPwDC2rmXHVSAJE_wE1antRHi7vejY2LMS47BAVOABBGRUC6keoDAkvk7n5TtmM64l15xRZ4yURTTGSX5tAppv2EG6EK9qGAdYaHOKbLuhlGUfmwoAtXD4h91Lt-Z8QwLJqHqkWm_gmNpsUQfIiWea_PnlK-Ntqa_IaxOyMEF4P06etXeiZuIejhzS8EgA6Xznx_dzs6_Et5D2E.H5bKCUAcj2qWbaQFpV0J_yBIKWXQ5tmA_RJYzyCvPHU&amp;dib_tag=se&amp;keywords=avellana%2Bdolce%2Bgusto&amp;qid=1798655291&amp;sr=8-1&amp;th=1"]' data-options="avellana.png|avellana2.png" data-stores="Note D’Espresso · Amazon|GIMOKA · Amazon" id="nocciolone-image" src="avellana.png"/><button aria-label="Ver opción siguiente" class="carpet-nav next" onclick="changeVariant('nocciolone',1,event)" type="button">›</button></div></div><div class="carpet-option-label" id="nocciolone-label">Opción 1 de 2</div><div><div class="product-title">Nocciolone</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/Note-DEspresso-C%C3%A1psulas-Instant%C3%A1nea-Avellana/dp/B07WXLHVN5/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=2D5LH6GTTS4TQ&amp;dib=eyJ2IjoiMSJ9.GVUX1ETZCIFDJufFRlxhxwSTkGp-O78MLp-Vqn0XP2UGnZ2yAbID1OH29xytjMHV4mmaKQqSTfAQ14KQBUdXM85kE9FYMPwDC2rmXHVSAJE_wE1antRHi7vejY2LMS47BAVOABBGRUC6keoDAkvk7n5TtmM64l15xRZ4yURTTGSX5tAppv2EG6EK9qGAdYaHOKbLuhlGUfmwoAtXD4h91Lt-Z8QwLJqHqkWm_gmNpsUi_gu0k3fRoQYFY-U4oX9GmEapQg15RKsHT1gRAyIoaC8EgA6Xznx_dzs6_Et5D2E.XxmPIti_RoiMyOv-p5FXJhPCStZZBo6SxS9FjDxiRII&amp;dib_tag=se&amp;keywords=avellana+dolce+gusto&amp;qid=1798654236&amp;sprefix=avellana+dolce+gusto%2Caps%2C127&amp;sr=8-6" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="avellana.png" data-gift-link="https://www.amazon.es/Note-DEspresso-C%C3%A1psulas-Instant%C3%A1nea-Avellana/dp/B07WXLHVN5/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=2D5LH6GTTS4TQ&amp;dib=eyJ2IjoiMSJ9.GVUX1ETZCIFDJufFRlxhxwSTkGp-O78MLp-Vqn0XP2UGnZ2yAbID1OH29xytjMHV4mmaKQqSTfAQ14KQBUdXM85kE9FYMPwDC2rmXHVSAJE_wE1antRHi7vejY2LMS47BAVOABBGRUC6keoDAkvk7n5TtmM64l15xRZ4yURTTGSX5tAppv2EG6EK9qGAdYaHOKbLuhlGUfmwoAtXD4h91Lt-Z8QwLJqHqkWm_gmNpsUi_gu0k3fRoQYFY-U4oX9GmEapQg15RKsHT1gRAyIoaC8EgA6Xznx_dzs6_Et5D2E.XxmPIti_RoiMyOv-p5FXJhPCStZZBo6SxS9FjDxiRII&amp;dib_tag=se&amp;keywords=avellana+dolce+gusto&amp;qid=1798654236&amp;sprefix=avellana+dolce+gusto%2Caps%2C127&amp;sr=8-6" data-gift-title="Nocciolone" type="button">＋ Añadir a mi cesta</button></article>
+
+<article class="product-card"><div class="product-img-wrap"><img alt="NESCAFÉ Dolce Gusto Chococino" src="chocolate.png"/></div><div><div class="product-title">NESCAFÉ Dolce Gusto Chococino</div><div class="product-store">16 cápsulas · S · Amazon</div><a class="buy-pill" href="https://www.amazon.es/Nescaf%C3%A9-Chococino-Chocolate-16-C%C3%A1psulas-Porciones/dp/B075CSCWZ1/ref=sr_1_5?dib=eyJ2IjoiMSJ9.c378rRKzpZ-G293Gv6lVp4XJ_ZFNxZoLf7841OUwG3XatVsW9_0iumWWUjfr4Gs6upVXCzA-ffVngABJTDad31F-lPfio5C2kAo1t40ZBXIShJKjtnd0dJUWl4sHQA8d8l5l0GjPNJDlLgOJ9iwWWpmSxCBZ_rIltoOOe1CC0lMHRW96y2vqo2tjB-fMpmSrBCsB3O5wlhfgQuOoJgEuxRgj8Kk0_kd2xWJ-VEjGXusxqvOALV3w1up-YeNG3wGVf28vwYBlrAHhOUiUCiKSibsVkuRd8wiQ1hlP06Nvw1w.7qUdqr6CsFOD5Jqv-7OE3tNV5iUC1HXlHEfQm-V9yEs&amp;dib_tag=se&amp;keywords=chococino&amp;qid=1798661662&amp;sr=8-5&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="chocolate.png" data-gift-link="https://www.amazon.es/Nescaf%C3%A9-Chococino-Chocolate-16-C%C3%A1psulas-Porciones/dp/B075CSCWZ1/ref=sr_1_5?dib=eyJ2IjoiMSJ9.c378rRKzpZ-G293Gv6lVp4XJ_ZFNxZoLf7841OUwG3XatVsW9_0iumWWUjfr4Gs6upVXCzA-ffVngABJTDad31F-lPfio5C2kAo1t40ZBXIShJKjtnd0dJUWl4sHQA8d8l5l0GjPNJDlLgOJ9iwWWpmSxCBZ_rIltoOOe1CC0lMHRW96y2vqo2tjB-fMpmSrBCsB3O5wlhfgQuOoJgEuxRgj8Kk0_kd2xWJ-VEjGXusxqvOALV3w1up-YeNG3wGVf28vwYBlrAHhOUiUCiKSibsVkuRd8wiQ1hlP06Nvw1w.7qUdqr6CsFOD5Jqv-7OE3tNV5iUC1HXlHEfQm-V9yEs&amp;dib_tag=se&amp;keywords=chococino&amp;qid=1798661662&amp;sr=8-5&amp;th=1" data-gift-title="NESCAFÉ Dolce Gusto Chococino" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Muffin relleno de crema de cacao Pastisart" src="muffin.png"/></div><div><div class="product-title">Muffin relleno de crema de cacao Pastisart</div><div class="product-store">Carrefour</div><a class="buy-pill" href="https://www.carrefour.es/supermercado/muffin-relleno-de-crema-de-cacao-pastisart-240-g/R-VC4AECOMM-703466/p" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="muffin.png" data-gift-link="https://www.carrefour.es/supermercado/muffin-relleno-de-crema-de-cacao-pastisart-240-g/R-VC4AECOMM-703466/p" data-gift-title="Muffin relleno de crema de cacao Pastisart" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Donettes" src="donetes.png"/></div><div><div class="product-title">Donuts blancos rallados</div><div class="product-store">Cualquier supermercado</div></div><button class="add-wishlist" data-gift-img="donetes.png" data-gift-link="" data-gift-title="Donuts blancos rallados" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Corisan" src="corisan.png"/></div><div><div class="product-title">Croissant de la Corissantería París</div><div class="product-store">Desayuno de Reyes</div><a class="buy-pill" href="https://share.google/f0ozln9D2ZgsAx8Fl" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="corisan.png" data-gift-link="https://share.google/f0ozln9D2ZgsAx8Fl" data-gift-title="Croissant de la Corissantería París" type="button">＋ Añadir a mi cesta</button></article></div></div></section><section class="gift-bundle standalone-category category-layout"><div class="bundle-preview category-preview"><img alt="Imagen de la categoría Un outfit de invierno" src="outfit.jpeg"/></div><div class="bundle-right"><div class="category-heading"><h2>Un outfit de invierno</h2><p class="category-subtitle">Prendas y complementos para completar el look</p></div><div class="products-grid standalone-products"><article class="product-card"><div class="product-img-wrap"><div class="outfit-image-wrap"><button aria-label="Ver abrigo anterior" class="outfit-nav prev" onclick="changeVariant('coat',-1,event)" type="button">‹</button><img alt="Abrigo Uniqlo" data-links='["https://www.uniqlo.com/es/es/products/E487425-000/00?colorDisplayCode=09&amp;sizeDisplayCode=004&amp;gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=21810219243&amp;gbraid=0AAAAADhAXeLgADQVN608AbwtOlbJJs1Vb&amp;gclid=Cj0KCQiAorPZBhDGARIsALE1dIZ1ZnEmXKtRlczsnUrvKgsm_m3VLT4kc9Y3DiYZ2HKE1vffTRIhY5oaAqh6EALw_wcB", "https://www.uniqlo.com/es/es/products/E487425-000/00?colorDisplayCode=39&amp;sizeDisplayCode=004&amp;gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=21810219243&amp;gbraid=0AAAAADhAXeLgADQVN608AbwtOlbJJs1Vb&amp;gclid=Cj0KCQiAorPZBhDGARIsALE1dIZ1ZnEmXKtRlczsnUrvKgsm_m3VLT4kc9Y3DiYZ2HKE1vffTRIhY5oaAqh6EALw_wcB"]' data-options="abrigo.png|abrigo2.png" id="coat-image" src="abrigo.png"/><button aria-label="Ver siguiente abrigo" class="outfit-nav next" onclick="changeVariant('coat',1,event)" type="button">›</button></div></div><div><div class="product-title">Abrigo Uniqlo</div><div class="product-store">Talla S · Uniqlo</div><a class="buy-pill" href="https://www.uniqlo.com/es/es/products/E487425-000/00?colorDisplayCode=09&amp;sizeDisplayCode=004&amp;gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=21810219243&amp;gbraid=0AAAAADhAXeLgADQVN608AbwtOlbJJs1Vb&amp;gclid=Cj0KCQiAorPZBhDGARIsALE1dIZ1ZnEmXKtRlczsnUrvKgsm_m3VLT4kc9Y3DiYZ2HKE1vffTRIhY5oaAqh6EALw_wcB" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="abrigo.png" data-gift-link="https://www.uniqlo.com/es/es/products/E487425-000/00?colorDisplayCode=09&amp;sizeDisplayCode=004&amp;gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=21810219243&amp;gbraid=0AAAAADhAXeLgADQVN608AbwtOlbJJs1Vb&amp;gclid=Cj0KCQiAorPZBhDGARIsALE1dIZ1ZnEmXKtRlczsnUrvKgsm_m3VLT4kc9Y3DiYZ2HKE1vffTRIhY5oaAqh6EALw_wcB" data-gift-title="Abrigo Uniqlo" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Camiseta ranglán" src="camiseta.png"/></div><div><div class="product-title">Camiseta ranglán</div><div class="product-store">Pull&amp;Bear · Talla S</div><a class="buy-pill" href="https://www.pullandbear.com/es/mujer/ropa/camisetas/ranglan-n8074" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="camiseta.png" data-gift-link="https://www.pullandbear.com/es/mujer/ropa/camisetas/ranglan-n8074" data-gift-title="Camiseta ranglán" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Jersey oversize de punto con capucha" src="jersey.png"/></div><div><div class="product-title">Jersey oversize de punto con capucha</div><div class="product-store">Zara · Talla S-M</div><a class="buy-pill" href="https://www.zara.com/es/es/jersey-oversize-punto-capucha-p05536215.html" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="jersey.png" data-gift-link="https://www.zara.com/es/es/jersey-oversize-punto-capucha-p05536215.html" data-gift-title="Jersey oversize de punto con capucha" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="D91 Jeans wide leg de tiro bajo" src="vaqueros.png"/></div><div><div class="product-title">D91 Jeans wide leg de tiro bajo</div><div class="product-store">Stradivarius · Talla 38</div><a class="buy-pill" href="https://www.stradivarius.com/es/d91-jeans-wide-leg-tiro-bajo-l01441620?categoryId=1020705631&amp;colorId=702&amp;pelement=549190670" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="vaqueros.png" data-gift-link="https://www.stradivarius.com/es/d91-jeans-wide-leg-tiro-bajo-l01441620?categoryId=1020705631&amp;colorId=702&amp;pelement=549190670" data-gift-title="D91 Jeans wide leg de tiro bajo" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Mitones cortos de canalé" src="mitones.png"/></div><div><div class="product-title">Mitones cortos de canalé</div><div class="product-store">Zara</div><a class="buy-pill" href="https://www.zara.com/es/es/mitones-cortos-canale-p03739235.html?v1=619224302" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="mitones.png" data-gift-link="https://www.zara.com/es/es/mitones-cortos-canale-p03739235.html?v1=619224302" data-gift-title="Mitones cortos de canalé" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Orejeras de pelo velour con brillo" src="orejeras.png"/></div><div><div class="product-title">Orejeras de pelo con brillo</div><div class="product-store">Women’secret</div><a class="buy-pill" href="https://womensecret.com/es/es/mujer/accesorios/otros/orejeras-pelo-velour-brillo/7894780.html" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="orejeras.png" data-gift-link="https://womensecret.com/es/es/mujer/accesorios/otros/orejeras-pelo-velour-brillo/7894780.html" data-gift-title="Orejeras de pelo con brillo" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Bota de invierno Graceland" src="ugg.png"/></div><div><div class="product-title">Bota de invierno Graceland</div><div class="product-store">Deichmann · estilo UGG</div><a class="buy-pill" href="https://www.deichmann.com/es-es/p/graceland-bota-de-invierno-topo-3909" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="ugg.png" data-gift-link="https://www.deichmann.com/es-es/p/graceland-bota-de-invierno-topo-3909" data-gift-title="Bota de invierno Graceland" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Mexico 66" src="zapatillas.png"/></div><div><div class="product-title">Mexico 66</div><div class="product-store">Onitsuka Tiger · Talla 38</div><a class="buy-pill" href="http://onitsukatiger.com/es/es-es/mexico-66/p/1183c102-200.html" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="zapatillas.png" data-gift-link="http://onitsukatiger.com/es/es-es/mexico-66/p/1183c102-200.html" data-gift-title="Mexico 66" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Pack de 2 diademas en zigzag burdeos" src="pinchos.png"/></div><div><div class="product-title">Pack de dos diademas en zigzag</div><div class="product-store">Primark</div><a class="buy-pill" href="https://www.primark.com/es-es/p/pack-de-2-diademas-en-zigzag-burdeos-991196291368" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="pinchos.png" data-gift-link="https://www.primark.com/es-es/p/pack-de-2-diademas-en-zigzag-burdeos-991196291368" data-gift-title="Pack de dos diademas en zigzag" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Cinta de pelo de encaje" src="encaje.png"/></div><div><div class="product-title">Diademas de encaje</div><div class="product-store">Bershka</div><a class="buy-pill" href="https://www.bershka.com/es/cintas-de-pelo-encaje-c0p229730545.html" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="encaje.png" data-gift-link="https://www.bershka.com/es/cintas-de-pelo-encaje-c0p229730545.html" data-gift-title="Diademas de encaje" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Pack de 2 cintas de pelo con rombos" src="rombos.png"/></div><div><div class="product-title">Diademas elásticas</div><div class="product-store">Bershka</div><a class="buy-pill" href="https://www.bershka.com/es/pack-2-cintas-de-pelo-c0p232359284.html?colorId=462" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="rombos.png" data-gift-link="https://www.bershka.com/es/pack-2-cintas-de-pelo-c0p232359284.html?colorId=462" data-gift-title="Diademas elásticas" type="button">＋ Añadir a mi cesta</button></article></div></div></section><section class="gift-bundle standalone-category category-layout"><div class="bundle-preview category-preview"><img alt="Imagen de la categoría Nuevas aficiones" src="hobbies.jpeg"/></div><div class="bundle-right"><div class="category-heading"><h2>Nuevas aficiones</h2><p class="category-subtitle">Cosas nuevas que aprender y actividades por descubrir</p></div><div class="products-grid standalone-products"><article class="product-card"><div class="product-img-wrap"><img alt="Nintendo Switch 2" src="switch.png"/></div><div><div class="product-title">Nintendo Switch 2</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/Nintendo-10015151-Switch-2/dp/B0F2J4SYJ2?th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="switch.png" data-gift-link="https://www.amazon.es/Nintendo-10015151-Switch-2/dp/B0F2J4SYJ2?th=1" data-gift-title="Nintendo Switch 2" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="The Legend of Zelda: Ocarina of Time" src="zelda.png"/></div><div><div class="product-title">The Legend of Zelda: Ocarina of Time</div><div class="product-store">Nintendo</div><a class="buy-pill" href="https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/The-Legend-of-Zelda-Ocarina-of-Time-3115664.html?srsltid=AY6E961YXJOWuKoagsdLzEAgUqNcqhfI7zBp5ij6OZFMFlvUv11VGwN0" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="zelda.png" data-gift-link="https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/The-Legend-of-Zelda-Ocarina-of-Time-3115664.html?srsltid=AY6E961YXJOWuKoagsdLzEAgUqNcqhfI7zBp5ij6OZFMFlvUv11VGwN0" data-gift-title="The Legend of Zelda: Ocarina of Time" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Outer Wilds: Echoes of the Eye" src="outerwilds.png"/></div><div><div class="product-title">Outer Wilds: Echoes of the Eye</div><div class="product-store">Nintendo</div><a class="buy-pill" href="https://www.nintendo.com/es-es/Contenido-descargable/Outer-Wilds-Echoes-of-the-Eye-2482140.html?srsltid=AY6E962_qybfdxJQCt5hPhPuILGF3PeekH-Nu36H-0qyWK1wqJjYimcw" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="outerwilds.png" data-gift-link="https://www.nintendo.com/es-es/Contenido-descargable/Outer-Wilds-Echoes-of-the-Eye-2482140.html?srsltid=AY6E962_qybfdxJQCt5hPhPuILGF3PeekH-Nu36H-0qyWK1wqJjYimcw" data-gift-title="Outer Wilds: Echoes of the Eye" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="A Short Hike" src="hike.png"/></div><div><div class="product-title">A Short Hike</div><div class="product-store">Nintendo</div><a class="buy-pill" href="https://www.nintendo.com/es-es/Juegos/Programas-descargables-Nintendo-Switch/A-Short-Hike-1821799.html?srsltid=AY6E960gIMLili5y35GdSKBskaKYJzyaE3AYpigHBrow0upgPHBlp8XR" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="hike.png" data-gift-link="https://www.nintendo.com/es-es/Juegos/Programas-descargables-Nintendo-Switch/A-Short-Hike-1821799.html?srsltid=AY6E960gIMLili5y35GdSKBskaKYJzyaE3AYpigHBrow0upgPHBlp8XR" data-gift-title="A Short Hike" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="It Takes Two" src="it takes two.png"/></div><div><div class="product-title">It Takes Two</div><div class="product-store">Nintendo</div><a class="buy-pill" href="https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/It-Takes-Two-3222039.html?srsltid=AY6E960Ry60PGmPNpN69fDdzCm8hW2Gmv3IgS2GT2N5CI5HI0w40_SGW" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="it takes two.png" data-gift-link="https://www.nintendo.com/es-es/Juegos/Juegos-de-Nintendo-Switch-2/It-Takes-Two-3222039.html?srsltid=AY6E960Ry60PGmPNpN69fDdzCm8hW2Gmv3IgS2GT2N5CI5HI0w40_SGW" data-gift-title="It Takes Two" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="7 Wonders Duel" src="7wonders.png"/></div><div><div class="product-title">7 Wonders Duel</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/Asmodee-7-Wonders-Duel-SEV07ML/dp/B01GTU9A2I/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="7wonders.png" data-gift-link="https://www.amazon.es/Asmodee-7-Wonders-Duel-SEV07ML/dp/B01GTU9A2I/" data-gift-title="7 Wonders Duel" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="ARTFLY · Kit de arcilla polimérica y herramientas" src="arcilla.png"/></div><div><div class="product-title">Kit de arcilla polimérica</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/ARTFLY-polim%C3%A9rica-herramientas-escultura-accesorios/dp/B0C65KFRKC/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=2QTLREGK011LT&amp;dib=eyJ2IjoiMSJ9.WYM5RM58S4PykeGL9Dc4lO6y1Ddk305TcjLJ-QfeWhbgGBm0_s8yMe2xcnBKTd-_SkwM0XSZvNmpjWeCJjQCRPya8jBnc96nn-P_tCmu7_yNoKQslFQNdVC7rsRP3U9Sf3lvovXYVdlEyp1L3BNH-k_0DjmJTz86iYrTwvVDuTl9M0j6eZGxvsT9EzEgEYDFQ7yhha1ol9plJATx7b02T5A-lqy5EeTv__rpktEBE0x-GWffP12yNLGHZbXBjdFCcJn5SDLUtiNOiwgSYa3ukBKZlPH1dKdZbQxLZxWmKK0.9sa9iGqWuHFn8LvWijeebiFjhIwHs75oV2qPbE42CH0&amp;dib_tag=se&amp;keywords=set+arcilla+polim%C3%A9rica&amp;qid=1798654194&amp;sprefix=set+arcilla+polimeric%2Caps%2C284&amp;sr=8-6" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="arcilla.png" data-gift-link="https://www.amazon.es/ARTFLY-polim%C3%A9rica-herramientas-escultura-accesorios/dp/B0C65KFRKC/ref=sr_1_6?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=2QTLREGK011LT&amp;dib=eyJ2IjoiMSJ9.WYM5RM58S4PykeGL9Dc4lO6y1Ddk305TcjLJ-QfeWhbgGBm0_s8yMe2xcnBKTd-_SkwM0XSZvNmpjWeCJjQCRPya8jBnc96nn-P_tCmu7_yNoKQslFQNdVC7rsRP3U9Sf3lvovXYVdlEyp1L3BNH-k_0DjmJTz86iYrTwvVDuTl9M0j6eZGxvsT9EzEgEYDFQ7yhha1ol9plJATx7b02T5A-lqy5EeTv__rpktEBE0x-GWffP12yNLGHZbXBjdFCcJn5SDLUtiNOiwgSYa3ukBKZlPH1dKdZbQxLZxWmKK0.9sa9iGqWuHFn8LvWijeebiFjhIwHs75oV2qPbE42CH0&amp;dib_tag=se&amp;keywords=set+arcilla+polim%C3%A9rica&amp;qid=1798654194&amp;sprefix=set+arcilla+polimeric%2Caps%2C284&amp;sr=8-6" data-gift-title="Kit de arcilla polimérica" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Miquelrius · Cuaderno de cuadrícula microperforado" src="cuaderno.png"/></div><div><div class="product-title">Cuaderno A5 cuadriculado, tapa blanda</div><div class="product-store">Muchas hojas · Bazar</div><a class="buy-pill" href="https://www.amazon.es/Miquelrius-Cuaderno-cuadr%C3%ADcula-microperforado-polipropileno/dp/B0CSZ87WVL?th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="cuaderno.png" data-gift-link="https://www.amazon.es/Miquelrius-Cuaderno-cuadr%C3%ADcula-microperforado-polipropileno/dp/B0CSZ87WVL?th=1" data-gift-title="Cuaderno A5 cuadriculado, tapa blanda" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Singer Promise 1408" src="coser.png"/></div><div><div class="product-title">Singer Promise 1408</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/Singer-Promise-1408-mec%C3%A1nica-puntadas/dp/B006GAU4TU/ref=sr_1_1?dib=eyJ2IjoiMSJ9.iZ0qEGf3ap5qPt11sU_YEIzn2zrAAMWwVX4uAia2QIjj06PSN5Tx13whikwr89W0j9aBNNQGWd53vL5e_4OKHZFE4AzQl3eG1-74B74q20uO9szVxVdrk3irGEcPRcm1jNkUEDYuumjGKm3A07_XkYBhnxS6KQrZVRfBCwnXy3xkLGxucTXNf-xLQDodSTld4DeV3uoBfKc9EweI0coVlhDpEYOOlOayByeumEw4ak9C7G__Ky6kh2Rzhao_Hmo6jdKXRP7iZoKpcPtZkrbmfCcQcCQ8DueNfBu0t94TCEw.KXPEEaQV_kL4O4zgtuOld7Mmq81LcCMzrpxNqXn7a_k&amp;dib_tag=se&amp;keywords=singer&amp;qid=1798660479&amp;sr=8-1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="coser.png" data-gift-link="https://www.amazon.es/Singer-Promise-1408-mec%C3%A1nica-puntadas/dp/B006GAU4TU/ref=sr_1_1?dib=eyJ2IjoiMSJ9.iZ0qEGf3ap5qPt11sU_YEIzn2zrAAMWwVX4uAia2QIjj06PSN5Tx13whikwr89W0j9aBNNQGWd53vL5e_4OKHZFE4AzQl3eG1-74B74q20uO9szVxVdrk3irGEcPRcm1jNkUEDYuumjGKm3A07_XkYBhnxS6KQrZVRfBCwnXy3xkLGxucTXNf-xLQDodSTld4DeV3uoBfKc9EweI0coVlhDpEYOOlOayByeumEw4ak9C7G__Ky6kh2Rzhao_Hmo6jdKXRP7iZoKpcPtZkrbmfCcQcCQ8DueNfBu0t94TCEw.KXPEEaQV_kL4O4zgtuOld7Mmq81LcCMzrpxNqXn7a_k&amp;dib_tag=se&amp;keywords=singer&amp;qid=1798660479&amp;sr=8-1" data-gift-title="Singer Promise 1408" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Destroza este diario" src="libro.png"/></div><div><div class="product-title">Destroza este diario</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/Destroza-este-diario-Libros-Singulares/dp/8449327857/ref=sr_1_2?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=1F90VO8FBNCNI&amp;dib=eyJ2IjoiMSJ9._8g07rBfodmvdv3Afktvo1C6Jl48eRpgmVBOMaJadUIRFbPpLOJ0IW9ySn7h4w2sUNf5PJXSXKth43vthIQub7oaa_vVFcY-ws4wtAQHJfhVn4KT9L3VXEv6FNuFc4XidOYUZUd4HiJUQ6stUDc5D-ykfRyS2ttu9RxFsiKUiTIYfoNORWnfBefUwJw60gZY024zOGBzFvvqILSTvM6pa30PI0nKoBWTYCKW5s9KZFNutcE3KGphNPIsqVDKnu4K4-MZvNUsblTJpzck4reb9t06sywct8SEG2rPKTtcCJA.2jJKM32b5nDYlg6pAhC3uNO6o3fhR6AHnkzKPYDHflo&amp;dib_tag=se&amp;keywords=destroza%2Beste%2Bdiario&amp;qid=1798661259&amp;sprefix=destroza%2Beste%2Bdiario%2Caps%2C112&amp;sr=8-2&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="libro.png" data-gift-link="https://www.amazon.es/Destroza-este-diario-Libros-Singulares/dp/8449327857/ref=sr_1_2?__mk_es_ES=%C3%85M%C3%85%C5%BD%C3%95%C3%91&amp;crid=1F90VO8FBNCNI&amp;dib=eyJ2IjoiMSJ9._8g07rBfodmvdv3Afktvo1C6Jl48eRpgmVBOMaJadUIRFbPpLOJ0IW9ySn7h4w2sUNf5PJXSXKth43vthIQub7oaa_vVFcY-ws4wtAQHJfhVn4KT9L3VXEv6FNuFc4XidOYUZUd4HiJUQ6stUDc5D-ykfRyS2ttu9RxFsiKUiTIYfoNORWnfBefUwJw60gZY024zOGBzFvvqILSTvM6pa30PI0nKoBWTYCKW5s9KZFNutcE3KGphNPIsqVDKnu4K4-MZvNUsblTJpzck4reb9t06sywct8SEG2rPKTtcCJA.2jJKM32b5nDYlg6pAhC3uNO6o3fhR6AHnkzKPYDHflo&amp;dib_tag=se&amp;keywords=destroza%2Beste%2Bdiario&amp;qid=1798661259&amp;sprefix=destroza%2Beste%2Bdiario%2Caps%2C112&amp;sr=8-2&amp;th=1" data-gift-title="Destroza este diario" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Caja de recetas y tarjetas de Navidad (inglés)" src="recetas.png"/></div><div><div class="product-title">Caja de recetas y tarjetas de Navidad (inglés)</div><div class="product-store">Zara Home</div><a class="buy-pill" href="https://www.zarahome.com/es/caja-recetas-tarjetas-navidad-ingles-l41282111?srch=true&amp;searchTerm=recetario&amp;pelement=520603142&amp;colorId=600" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="recetas.png" data-gift-link="https://www.zarahome.com/es/caja-recetas-tarjetas-navidad-ingles-l41282111?srch=true&amp;searchTerm=recetario&amp;pelement=520603142&amp;colorId=600" data-gift-title="Caja de recetas y tarjetas de Navidad (inglés)" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><img alt="Pegamento" src="pegamento.png"/></div><div><div class="product-title">Glue tape</div><div class="product-store">Pegamento en cinta</div></div><button class="add-wishlist" data-gift-img="pegamento.png" data-gift-link="" data-gift-title="Glue tape" type="button">＋ Añadir a mi cesta</button></article><article class="product-card"><div class="product-img-wrap"><div class="carpet-image-wrap"><button aria-label="Ver opción anterior" class="carpet-nav prev" onclick="changeVariant('trapillo',-1,event)" type="button">‹</button><img alt="Trapillo en tonos neutros" data-links='["", ""]' data-options="trapillo.png|trapillo2.png" data-stores="TRAPILHIX|TRAPILHIX" id="trapillo-image" src="trapillo.png"/><button aria-label="Ver opción siguiente" class="carpet-nav next" onclick="changeVariant('trapillo',1,event)" type="button">›</button></div></div><div class="carpet-option-label" id="trapillo-label">Opción 1 de 2</div><div><div class="product-title">Trapillo en tonos neutros</div><div class="product-store">TRAPILHIX · Bazar</div></div><button class="add-wishlist" data-gift-img="trapillo.png" data-gift-link="" data-gift-title="Trapillo en tonos neutros" type="button">＋ Añadir a mi cesta</button></article>
+</div></div></section><section class="gift-bundle standalone-category category-layout"><div class="bundle-preview category-preview"><img alt="Imagen de la categoría Más integrantes para la aldea Sylvanian" src="sylvanian.jpeg"/></div><div class="bundle-right"><div class="category-heading"><h2>Más integrantes para la aldea Sylvanian</h2><p class="category-subtitle">Nuevos personajes para ampliar la colección</p></div><div class="products-grid standalone-products"><article class="product-card"><div class="product-img-wrap"><img alt="Sylvanian Families · Amigos de la guardería: Día de lluvia" src="sylvanian.png"/></div><div><div class="product-title">Sylvanian Families · Amigos de la guardería: Día de lluvia</div><div class="product-store">Corte Inglés</div><a class="buy-pill" href="https://www.elcorteingles.es/juguetes/A50860280-amigos-de-la-guarderia-dia-de-lluvia-sylvanian-families/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="sylvanian.png" data-gift-link="https://www.elcorteingles.es/juguetes/A50860280-amigos-de-la-guarderia-dia-de-lluvia-sylvanian-families/" data-gift-title="Sylvanian Families · Amigos de la guardería: Día de lluvia" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Sylvanian Families · Set Princesas de la guardería" src="sylvanian2.png"/></div><div><div class="product-title">Sylvanian Families · Set Princesas de la guardería</div><div class="product-store">Corte Inglés</div><a class="buy-pill" href="https://www.elcorteingles.es/juguetes/A200044678-set-princesas-de-la-guarderia-sylvanian-families/?pdp_ctype=cia&amp;analytics_data=component_type%3Acia%2C%2Cmodule_name%3ACompleta%20el%20look%2C%2Cvendor%3Acia%3A%3AJuguetes%2FMu%C3%B1ecas%3A%3ACompleta%20el%20look" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="sylvanian2.png" data-gift-link="https://www.elcorteingles.es/juguetes/A200044678-set-princesas-de-la-guarderia-sylvanian-families/?pdp_ctype=cia&amp;analytics_data=component_type%3Acia%2C%2Cmodule_name%3ACompleta%20el%20look%2C%2Cvendor%3Acia%3A%3AJuguetes%2FMu%C3%B1ecas%3A%3ACompleta%20el%20look" data-gift-title="Sylvanian Families · Set Princesas de la guardería" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Sylvanian Families · Mini mundos sorpresa: Conejitos de colores" src="sobre.png"/></div><div><div class="product-title">Sylvanian Families · Mini mundos sorpresa: Conejitos de colores</div><div class="product-store">Corte Inglés</div><a class="buy-pill" href="https://www.elcorteingles.es/juguetes/A201417916-mini-munecas-mini-mundos-bolsas-sorpresa-ed-conejitos-de-colores-sylvanian-families-epoch/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="sobre.png" data-gift-link="https://www.elcorteingles.es/juguetes/A201417916-mini-munecas-mini-mundos-bolsas-sorpresa-ed-conejitos-de-colores-sylvanian-families-epoch/" data-gift-title="Sylvanian Families · Mini mundos sorpresa: Conejitos de colores" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Sylvanian Families · Mini mundos sorpresa: Hadas del bosque" src="sobre2.png"/></div><div><div class="product-title">Sylvanian Families · Mini mundos sorpresa: Hadas del bosque</div><div class="product-store">Corte Inglés</div><a class="buy-pill" href="https://www.elcorteingles.es/juguetes/A200292162-mini-munecas-mini-mundos-bolsas-sorpresa-edicion-hadas-del-bosque-sylvanian-families-epoch-modelos-surtidos/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="sobre2.png" data-gift-link="https://www.elcorteingles.es/juguetes/A200292162-mini-munecas-mini-mundos-bolsas-sorpresa-edicion-hadas-del-bosque-sylvanian-families-epoch-modelos-surtidos/" data-gift-title="Sylvanian Families · Mini mundos sorpresa: Hadas del bosque" type="button">＋ Añadir a mi cesta</button></article></div></div></section><section class="gift-bundle room-bundle standalone-category"><div class="bundle-preview room-preview"><img alt="Imagen de la categoría Un rincón acogedor" src="habitacion.jpeg"/></div><div class="bundle-right"><div class="category-heading"><h2>Un rincón acogedor</h2><p class="category-subtitle">Pequeños detalles para darle personalidad a mi nueva habitación</p></div><div class="products-grid standalone-products"><article class="product-card"><div class="product-img-wrap"><img alt="Cesta Ondas mediana" src="cesta-zara.png"/></div><div><div class="product-title">Cesta ondas</div><div class="product-store">Zara Home</div><a class="buy-pill" href="https://www.zarahome.com/es/cesta-ondas-mediana-l46670049?ct=true&amp;categoryId=1020249679&amp;pelement=552575979&amp;colorId=052" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="cesta-zara.png" data-gift-link="https://www.zarahome.com/es/cesta-ondas-mediana-l46670049?ct=true&amp;categoryId=1020249679&amp;pelement=552575979&amp;colorId=052" data-gift-title="Cesta ondas" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Amuseables Fran Pancakes" src="tortitas.png"/></div><div><div class="product-title">Peluche tortitas</div><div class="product-store">Jellycat</div><a class="buy-pill" href="https://eu.jellycat.com/amuseables-fran-pancakes/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="tortitas.png" data-gift-link="https://eu.jellycat.com/amuseables-fran-pancakes/" data-gift-title="Peluche tortitas" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Bashful Beige Bunny · Petal (Small)" src="conejo.png"/></div><div><div class="product-title">Peluche conejito flores</div><div class="product-store">Small · Jellycat</div><a class="buy-pill" href="https://eu.jellycat.com/bashful-beige-bunny-petal/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="conejo.png" data-gift-link="https://eu.jellycat.com/bashful-beige-bunny-petal/" data-gift-title="Peluche conejito flores" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Sillón Papasan de ratán" src="papasan.png"/></div><div><div class="product-title">Sillón Papasan de ratán</div><div class="product-store">Mueble de habitación</div><span class="buy-pill unavailable">Sin enlace disponible</span></div><button class="add-wishlist" data-gift-img="papasan.png" data-gift-link="" data-gift-title="Sillón Papasan de ratán" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Orquídea de dos tallos" src="orquidea.png"/></div><div><div class="product-title">Orquídea de dos tallos</div><div class="product-store">Leroy Merlin · Cualquier color menos blanco</div><span class="buy-pill unavailable">Sin enlace disponible</span></div><button class="add-wishlist" data-gift-img="orquidea.png" data-gift-link="" data-gift-title="Orquídea de dos tallos" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="STRÅLA pantalla de papel en forma de estrella" src="estrella.png"/></div><div><div class="product-title">STRÅLA pantalla de papel en forma de estrella</div><div class="product-store">IKEA</div><a class="buy-pill" href="https://www.ikea.com/us/es/p/strala-pantalla-papel-estrella-encaje-blanco-80639878/" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="estrella.png" data-gift-link="https://www.ikea.com/us/es/p/strala-pantalla-papel-estrella-encaje-blanco-80639878/" data-gift-title="STRÅLA pantalla de papel en forma de estrella" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Cesta Ondas grande" src="cesta2.png"/></div><div><div class="product-title">Cesta Ondas grande</div><div class="product-store">JYSK · blanco roto</div><a class="buy-pill" href="https://jysk.es/almacenaje/cestas-y-cajas/cestas-y-cajas/cesta-brekke-o41xa35cm-blanco-roto" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="cesta2.png" data-gift-link="https://jysk.es/almacenaje/cestas-y-cajas/cestas-y-cajas/cesta-brekke-o41xa35cm-blanco-roto" data-gift-title="Cesta Ondas grande" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Espejo decorativo de pared" src="espejo.png"/></div><div><div class="product-title">Espejo de pared</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/gp/product/B0DP2YJP2N/ref=ewc_pr_img_8?smid=A1AT7YVPFBWXBL&amp;psc=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="espejo.png" data-gift-link="https://www.amazon.es/gp/product/B0DP2YJP2N/ref=ewc_pr_img_8?smid=A1AT7YVPFBWXBL&amp;psc=1" data-gift-title="Espejo de pared" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><div class="carpet-image-wrap"><button aria-label="Ver opción anterior" class="carpet-nav prev" onclick="changeVariant('carpet',-1,event)" type="button">‹</button><img alt="Alfombra de estilo vintage" data-links='["https://www.amazon.es/gp/product/B0DMCXGK11/ref=ewc_pr_img_9?smid=ADNGH0IIQE0UM&amp;th=1", "https://www.amazon.es/gp/product/B0DMCR2PBK/ref=ewc_pr_img_9?th=1", "https://www.leroymerlin.es/productos/alfombra-poliester-neila-140x200cm-tejido-plano-abstracto-blanco-84534243.html"]' data-options="alfombra.png|alfombra2.png|alfombra3.png" data-stores="Amazon|Amazon|Leroy Merlin" id="carpet-image" src="alfombra.png"/><button aria-label="Ver opción siguiente" class="carpet-nav next" onclick="changeVariant('carpet',1,event)" type="button">›</button></div></div><div class="carpet-option-label" id="carpet-label">Opción 1 de 3</div><div><div class="product-title">Alfombra persa</div><div class="product-store">Amazon</div><a class="buy-pill" href="https://www.amazon.es/gp/product/B0DMCXGK11/ref=ewc_pr_img_9?smid=ADNGH0IIQE0UM&amp;th=1" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="alfombra.png" data-gift-link="https://www.amazon.es/gp/product/B0DMCXGK11/ref=ewc_pr_img_9?smid=ADNGH0IIQE0UM&amp;th=1" data-gift-title="Alfombra persa" type="button">＋ Añadir a mi cesta</button></article>
+<article class="product-card"><div class="product-img-wrap"><img alt="Mikaromas · Spray ambientador Canela y Naranja" src="ambientador.png"/></div><div><div class="product-title">Mikaromas · Spray ambientador Canela y Naranja</div><div class="product-store">Druni</div><a class="buy-pill" href="https://www.druni.es/canela-naranja-mikaromas-spray-ambientador" rel="noopener noreferrer" target="_blank">Comprar ↗</a></div><button class="add-wishlist" data-gift-img="ambientador.png" data-gift-link="https://www.druni.es/canela-naranja-mikaromas-spray-ambientador" data-gift-title="Mikaromas · Spray ambientador Canela y Naranja" type="button">＋ Añadir a mi cesta</button></article><article class="product-card special-dog"><div class="product-img-wrap"><img alt="Daisy, perrita teckel arlequín" src="daisy.png"/></div><div><div class="product-title">Daisy</div><div class="product-store">Perrita teckel arlequín</div><p class="dog-note">Nuestra invitada especial 🐾</p></div></article></div></div></section></main>
+<!-- Cesta personal de cada visitante -->
+<button aria-controls="wishlistOverlay" aria-haspopup="dialog" class="wishlist-fab" id="wishlistFab" type="button">
+<span>🛍️ Mi cesta</span><span class="wishlist-count" id="wishlistCount">0</span>
+</button>
+<div aria-labelledby="wishlistTitle" aria-modal="true" class="wishlist-overlay" id="wishlistOverlay" role="dialog">
+<section class="wishlist-panel">
+<div class="wishlist-panel-head">
+<div>
+<h2 id="wishlistTitle">Mi selección de regalos</h2>
+<p>Guarda aquí los regalos que te interesan y comparte tu selección.</p>
+</div>
+<button aria-label="Cerrar" class="wishlist-close" id="wishlistClose" type="button">×</button>
+</div>
+<div class="wishlist-items" id="wishlistItems"></div>
+<div class="wishlist-actions">
+<button class="wishlist-action" id="wishlistImage" type="button">🎀 Generar imagen</button>
+<button class="wishlist-action secondary" id="wishlistCopy" type="button">Copiar lista y enlaces</button>
+<button class="wishlist-action secondary" id="wishlistClear" type="button">Vaciar cesta</button>
+</div>
+<p class="wishlist-hint">Tu selección se guarda en este navegador. No se envía a la propietaria de la wishlist.</p>
+</section>
+</div>
+<div class="wishlist-toast" id="wishlistToast" role="status"></div>
+<!-- Catálogo provisional de imágenes nuevas. No se muestran hasta asignarlas a una categoría. -->
+<script id="wishlist-pending-assets" type="application/json">
+{
+  "opciones": {
+    "abrigo": [
+      "abrigo.png",
+      "abrigo2.png"
+    ],
+    "alfombra": [
+      "alfombra.png",
+      "alfombra2.png",
+      "alfombra3.png"
+    ],
+    "avellana": [
+      "avellana.png",
+      "avellana2.png"
+    ],
+    "bruma": [
+      "bruma.png",
+      "bruma2.png"
+    ],
+    "mascarilla": [
+      "mascarilla.png",
+      "mascarilla2.png",
+      "mascarilla3.png"
+    ],
+    "sobre": [
+      "sobre.png",
+      "sobre2.png"
+    ],
+    "sylvanian": [
+      "sylvanian.png",
+      "sylvanian2.png"
+    ],
+    "trapillo": [
+      "trapillo.png",
+      "trapillo2.png"
+    ]
+  },
+  "pendientes_de_asignar": [
+    "7wonders.png",
+    "ambientador.png",
+    "avellana.png",
+    "bruma.png",
+    "camiseta.png",
+    "colonia.png",
+    "conejo.png",
+    "corisan.png",
+    "coser.png",
+    "cuaderno.png",
+    "daisy.png",
+    "donetes.png",
+    "espejo.png",
+    "estrella.png",
+    "gel.png",
+    "habitacion.png",
+    "jersey.png",
+    "mitones.png",
+    "muffin.png",
+    "orejeras.png",
+    "orquidea.png",
+    "papasan.png",
+    "pegamento.png",
+    "recetas.png",
+    "silla.png",
+    "sobre.png",
+    "sylvanian.png",
+    "tortitas.png",
+    "ugg.png",
+    "vaqueros.png"
+  ],
+  "elementos_independientes": [
+    "cesta2.png",
+    "muffin.png",
+    "mascarilla.png"
+  ],
+  "nota": "Catálogo provisional de nombres de archivo. No crea tarjetas ni asigna categorías. cesta2.png es un elemento independiente, no una variante de cesta.png."
+}
+  </script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    // Más copos de nieve cayendo
+    const snowContainer = document.getElementById('snowContainer');
+    const flakes = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 65; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = flakes[i % flakes.length];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      flake.style.opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
+      flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+      flake.style.animationDelay = (Math.random() * 5) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    // Música automática con respaldo al primer toque o movimiento
+    let player;
+    let isPlaying = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'kQ0LWl1o3oo',
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: 'kQ0LWl1o3oo',
+          controls: 0,
+          playsinline: 1,
+          enablejsapi: 1
+        },
+        events: {
+          onReady: function(event) {
+            event.target.setVolume(45);
+            event.target.playVideo();
+          },
+          onStateChange: function(event) {
+            const btn = document.getElementById('musicBtn');
+            const label = document.getElementById('musicLabel');
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              btn.classList.add('playing');
+              label.textContent = 'Sonando: Jazz Navideño';
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              btn.classList.remove('playing');
+              label.textContent = 'Pausado (Toca para activar)';
+            }
+          }
+        }
+      });
+    }
+
+    function toggleMusic() {
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+
+    function forceStartMusic() {
+      if (player && !isPlaying && typeof player.playVideo === 'function') {
+        player.playVideo();
+      }
+    }
+
+    ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, forceStartMusic, { once: true, passive: true });
+    });
+  </script>
+<script>
+    (() => {
+      const STORAGE_KEY = 'wishlistNavidadCesta_v1';
+      let basket = [];
+      try { basket = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { basket = []; }
+
+      const overlay = document.getElementById('wishlistOverlay');
+      const itemsEl = document.getElementById('wishlistItems');
+      const countEl = document.getElementById('wishlistCount');
+      const toast = document.getElementById('wishlistToast');
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(basket)); } catch(e) {}
+        render();
+      }
+      function notify(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      function render() {
+        countEl.textContent = basket.length;
+        document.querySelectorAll('.add-wishlist').forEach(btn => {
+          const key = btn.dataset.giftTitle + '|' + btn.dataset.giftImg;
+          const exists = basket.some(item => item.key === key);
+          btn.classList.toggle('added', exists);
+          btn.textContent = exists ? '✓ En mi cesta' : '＋ Añadir a mi cesta';
+        });
+        if (!basket.length) {
+          itemsEl.innerHTML = '<div class="wishlist-empty">Tu cesta está vacía.<br>Explora las categorías y añade los regalos que te interesen.</div>';
+          return;
+        }
+        itemsEl.innerHTML = basket.map((item, index) => `
+          <article class="wishlist-row">
+            <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}">
+            <div><strong>${escapeHtml(item.title)}</strong><a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">Abrir enlace del regalo ↗</a></div>
+            <button type="button" class="wishlist-remove" data-remove="${index}">Quitar</button>
+          </article>`).join('');
+        itemsEl.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', () => {
+          basket.splice(Number(btn.dataset.remove), 1); save();
+        }));
+      }
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+
+      document.addEventListener('click', event => {
+        const btn = event.target.closest('.add-wishlist');
+        if (!btn) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const item = {
+          title: btn.dataset.giftTitle,
+          img: btn.dataset.giftImg,
+          link: btn.dataset.giftLink,
+          key: btn.dataset.giftTitle + '|' + btn.dataset.giftImg
+        };
+        const index = basket.findIndex(existing => existing.key === item.key);
+        if (index >= 0) { basket.splice(index, 1); notify('Regalo quitado de tu cesta'); }
+        else { basket.push(item); notify('Regalo añadido a tu cesta'); }
+        save();
+      });
+
+      document.getElementById('wishlistFab').addEventListener('click', () => { overlay.classList.add('open'); render(); });
+      document.getElementById('wishlistClose').addEventListener('click', () => overlay.classList.remove('open'));
+      overlay.addEventListener('click', event => { if (event.target === overlay) overlay.classList.remove('open'); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') overlay.classList.remove('open'); });
+
+      document.getElementById('wishlistClear').addEventListener('click', () => {
+        basket = []; save(); notify('Cesta vaciada');
+      });
+
+      document.getElementById('wishlistCopy').addEventListener('click', async () => {
+        if (!basket.length) return notify('Añade algún regalo primero');
+        const text = 'Mi selección de regalos:\\n\\n' + basket.map(item => '• ' + item.title + '\\n  ' + item.link).join('\\n\\n');
+        try { await navigator.clipboard.writeText(text); notify('Lista copiada para compartir'); }
+        catch(e) { prompt('Copia tu selección:', text); }
+      });
+
+      document.getElementById('wishlistImage').addEventListener('click', () => {
+        if (!basket.length) return notify('Añade algún regalo primero');
+        const canvas = document.createElement('canvas');
+        const width = 1000, rowHeight = 145, header = 190, footer = 90;
+        canvas.width = width; canvas.height = header + basket.length * rowHeight + footer;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fffaf1'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.strokeStyle = '#cfa048'; ctx.lineWidth = 7; ctx.strokeRect(18,18,width-36,canvas.height-36);
+        ctx.fillStyle = '#a6262c'; ctx.textAlign = 'center';
+        ctx.font = 'bold 42px Georgia'; ctx.fillText('Mi selección de regalos', width/2, 85);
+        ctx.font = '22px Arial'; ctx.fillStyle = '#66584d'; ctx.fillText('Wishlist de Navidad', width/2, 125);
+        let loaded = 0;
+        const images = basket.map(item => {
+          const img = new Image(); img.crossOrigin = 'anonymous'; img.src = item.img; return img;
+        });
+        function draw() {
+          ctx.textAlign = 'left';
+          basket.forEach((item, i) => {
+            const y = header + i * rowHeight;
+            ctx.fillStyle = '#f8f3eb'; ctx.fillRect(42,y,width-84,rowHeight-12);
+            ctx.strokeStyle = '#e6dac8'; ctx.lineWidth = 2; ctx.strokeRect(42,y,width-84,rowHeight-12);
+            if (images[i].complete && images[i].naturalWidth) ctx.drawImage(images[i],58,y+10,115,112);
+            ctx.fillStyle = '#2a2421'; ctx.font = 'bold 25px Arial'; ctx.fillText(item.title.slice(0,55),195,y+55);
+            ctx.fillStyle = '#a6262c'; ctx.font = '18px Arial'; ctx.fillText('Regalo de mi wishlist',195,y+88);
+          });
+          ctx.textAlign = 'center'; ctx.fillStyle = '#7b6a5e'; ctx.font = '17px Arial';
+          ctx.fillText('Selección personal · ¡Gracias por ayudar a organizar los regalos!', width/2, canvas.height-52);
+          canvas.toBlob(async blob => {
+            if (!blob) return notify('No se pudo generar la imagen. Puedes hacer una captura de la cesta.');
+            const file = new File([blob], 'mi-seleccion-wishlist.png', { type: 'image/png' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ title: 'Mi selección de regalos', text: 'Mi wishlist de Navidad', files: [file] });
+                notify('Imagen lista para compartir');
+                return;
+              } catch (error) {
+                if (error && error.name === 'AbortError') return;
+              }
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'mi-seleccion-wishlist.png'; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            notify('Imagen generada');
+          });
+        }
+        images.forEach(img => img.onload = () => { loaded++; if (loaded === images.length) draw(); });
+        images.forEach(img => img.onerror = () => { loaded++; if (loaded === images.length) draw(); });
+        if (!images.length) draw();
+      });
+      render();
+    })();
+  </script>
+<script>
+    const variantIndexes = { carpet: 0, coat: 0, 'hair-masks': 0, trapillo: 0, nocciolone: 0 };
+    function changeVariant(key, direction, event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      const image = document.getElementById(key + '-image');
+      const label = document.getElementById(key + '-label');
+      if (!image || !label) return;
+      const options = (image.dataset.options || '').split('|').filter(Boolean);
+      let links = [];
+      try { links = JSON.parse(image.dataset.links || '[]'); } catch (e) { links = []; }
+      if (!options.length) return;
+      if (typeof variantIndexes[key] !== 'number') variantIndexes[key] = 0;
+      variantIndexes[key] = (variantIndexes[key] + direction + options.length) % options.length;
+      const index = variantIndexes[key];
+      const selectedImage = options[index];
+      const selectedLink = links[index] || '';
+      image.src = selectedImage;
+      const card = image.closest('.product-card');
+      const stores = (image.dataset.stores || '').split('|');
+      const storeLine = card && card.querySelector('.product-store');
+      if (storeLine && stores[index]) storeLine.textContent = stores[index];
+      const addButton = card && card.querySelector('.add-wishlist');
+      const buyLink = card && card.querySelector('.buy-pill:not(.unavailable)');
+      const unavailable = card && card.querySelector('.buy-pill.unavailable');
+      if (addButton) {
+        addButton.dataset.giftImg = selectedImage;
+        addButton.dataset.giftLink = selectedLink;
+      }
+      if (buyLink && selectedLink) buyLink.href = selectedLink;
+      if (unavailable && selectedLink) {
+        const a = document.createElement('a');
+        a.className = 'buy-pill';
+        a.href = selectedLink;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = 'Comprar ↗';
+        unavailable.replaceWith(a);
+      } else if (buyLink && !selectedLink) {
+        const span = document.createElement('span');
+        span.className = 'buy-pill unavailable';
+        span.textContent = 'Sin enlace disponible';
+        buyLink.replaceWith(span);
+      }
+      label.textContent = `Opción ${index + 1} de ${options.length}`;
+    }
+</script>
+<script>
+(() => {
+  const intro = document.getElementById('introText');
+  const button = document.getElementById('revealWishlistBtn');
+  const content = document.getElementById('wishlistContent');
+  if (!intro || !button || !content) return;
+
+  // Wrap visible text characters while preserving the original line breaks.
+  const chars = [];
+  const walker = document.createTreeWalker(intro, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const fragment = document.createDocumentFragment();
+    for (const character of node.nodeValue) {
+      const span = document.createElement('span');
+      span.className = 'intro-char';
+      span.textContent = character;
+      fragment.appendChild(span);
+      if (!/\s/.test(character)) chars.push(span);
+    }
+    node.parentNode.replaceChild(fragment, node);
+  });
+
+  let audioContext = null;
+  function tinyTypingSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioContext ||= new AudioCtx();
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = 720;
+      gain.gain.setValueAtTime(0.012, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.035);
+      oscillator.connect(gain); gain.connect(audioContext.destination);
+      oscillator.start(); oscillator.stop(audioContext.currentTime + 0.04);
+    } catch (_) { /* The browser may block audio until the first interaction. */ }
+  }
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    intro.querySelectorAll('.intro-char').forEach(el => el.classList.add('visible'));
+  } else {
+    let index = 0;
+    const timer = window.setInterval(() => {
+      if (index >= chars.length) { window.clearInterval(timer); return; }
+      chars[index].classList.add('visible');
+      index++;
+      if (index % 4 === 0) tinyTypingSound();
+    }, 17);
+  }
+
+  button.addEventListener('click', () => {
+    // User gesture unlocks audio on browsers that restrict autoplay.
+    try { if (audioContext && audioContext.state === 'suspended') audioContext.resume(); } catch (_) {}
+    content.hidden = false;
+    requestAnimationFrame(() => content.classList.add('revealed'));
+    button.setAttribute('aria-expanded', 'true');
+    button.textContent = '✓ Wishlist desplegada';
+    button.disabled = true;
+    button.style.opacity = '.75';
+    content.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
